@@ -44,6 +44,7 @@
     "skills": "المهارات",
     "taste": "Taste",
     "workflows": "سير العمل",
+    "classifiers": "المصنِّفات",
     "categories": "الفئات",
     "tags": "الوسوم",
     "settings": "الإعدادات",
@@ -62,7 +63,8 @@
       "prompt": "موجه",
       "skill": "مهارة",
       "bot": "بوت",
-      "team": "فريق"
+      "team": "فريق",
+      "classifier": "مصنِّف"
     }
   },
   "brand": {
@@ -497,6 +499,25 @@
       "added": "مضاف",
       "removed": "محذوف",
       "changed": "معدّل"
+    },
+    "proposeClassifierTitle": "اقتراح تغييرات على هذا المصنِّف",
+    "proposeClassifierIntro": "اقترح تحسينات لهذا المصنِّف. يراجع المالك اقتراحك ويمكنه قبوله أو رفضه.",
+    "backToClassifier": "العودة إلى المصنِّف",
+    "classifierFields": {
+      "title": "الاسم",
+      "summary": "الملخص",
+      "category": "الفئة",
+      "problem": "المشكلة",
+      "goal": "الهدف",
+      "input": "المدخلات",
+      "question": "السؤال",
+      "options": "الخيارات",
+      "outcomes": "النتائج",
+      "scenarios": "السيناريوهات",
+      "guidance": "الإرشادات",
+      "caveats": "تنبيهات",
+      "tags": "الكلمات المفتاحية",
+      "references": "المصادر"
     }
   },
   "categories": {
@@ -1007,6 +1028,219 @@
     "noWorkflows": "لا توجد سير عمل بعد",
     "noWorkflowsDescription": "سير العمل هي أوامر تتصل بأوامر أخرى بالتسلسل. أنشئ أمرًا وأضف اتصالات لبناء سير عمل.",
     "browsePrompts": "تصفح الأوامر"
+  },
+  "classifiers": {
+    "intro": "مصنِّفات قرار قابلة لإعادة الاستخدام لنماذج اتخاذ القرار مثل Jev من TypeSafe ونموذج Kev مفتوح الأوزان. يطرح كل مصنِّف سؤالًا واحدًا محددًا حول حالة ما، ويتصرف الكود الخاص بك بناءً على الإجابة. تُظهر السلاسل كيف تعمل معًا وتتفرع بحسب النتائج.",
+    "disclaimerTitle": "دليل تعليمي.",
+    "disclaimer": "لا يُستدعى أي نموذج هنا. النتائج المعروضة أحكام توضيحية مكتوبة للتعليم، وليست مخرجات نموذج أو درجات أو ادعاءات دقة. تُميَّز الوثائق ذات المصدر بشكل منفصل.",
+    "searchPlaceholder": "ابحث في المصنِّفات والسلاسل...",
+    "filterByCategory": "التصفية حسب الفئة",
+    "allCategories": "الكل",
+    "noResults": "لا توجد مصنِّفات أو سلاسل تطابق بحثك.",
+    "clearFilters": "مسح عوامل التصفية",
+    "classifiersHeading": "المصنِّفات",
+    "classifierCount": "{count, plural, zero {لا مصنِّفات} one {مصنِّف واحد} two {مصنِّفان} few {# مصنِّفات} many {# مصنِّفًا} other {# مصنِّف}}",
+    "chainsHeading": "سلاسل القرار",
+    "chainCount": "{count, plural, zero {لا سلاسل} one {سلسلة واحدة} two {سلسلتان} few {# سلاسل} many {# سلسلة} other {# سلسلة}}",
+    "chainsDescription": "مسارات كاملة تعيد استخدام المصنِّفات أعلاه وتتفرع بحسب النتائج.",
+    "usedInChainCount": "{count, plural, =0 {غير مستخدم في أي سلسلة بعد} one {مستخدم في سلسلة واحدة} other {مستخدم في # سلاسل}}",
+    "stepCount": "{count, plural, one {خطوة واحدة} two {خطوتان} few {# خطوات} other {# خطوة}}",
+    "endpointCount": "{count, plural, one {نهاية واحدة} two {نهايتان} few {# نهايات} other {# نهاية}}",
+    "scenarioPathCount": "{count, plural, one {مسار مثال واحد} two {مساران مثالان} few {# مسارات أمثلة} other {# مسار مثال}}",
+    "categories": {
+      "support": "دعم العملاء",
+      "refunds": "الاسترداد",
+      "commerce": "الطلبات والمرتجعات",
+      "logistics": "الشحن والتوصيل",
+      "moderation": "الإشراف",
+      "agents": "الوكلاء",
+      "grounding": "الاستناد إلى المصادر",
+      "security": "إشارات الأمان",
+      "incidents": "تقنية المعلومات والحوادث",
+      "engineering": "تطوير البرمجيات",
+      "documents": "المستندات والبريد",
+      "research": "الآراء والأبحاث",
+      "education": "التعليم"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "يختار خيارًا واحدًا من قائمة ثابتة مع الاحتمالات ودرجة الثقة",
+      "scoreDescription": "يضع الحالة على مقياس مرتب مع الاحتمالات ودرجة الثقة",
+      "noulDescription": "يعيد احتمال أن تكون عبارة نعم/لا صحيحة"
+    },
+    "illustrative": "توضيحي",
+    "illustrativeHint": "مكتوب لأغراض التعليم، وليس مخرجات نموذج مسجلة.",
+    "sourced": "موثّق المصدر",
+    "backToCatalog": "كل المصنِّفات",
+    "copyDefinition": "نسخ التعريف",
+    "copyQuestion": "نسخ السؤال",
+    "copyOutcomes": "نسخ النتائج",
+    "copyLink": "نسخ الرابط",
+    "copyRequest": "نسخ الطلب",
+    "caveats": "حدود يجب مراعاتها",
+    "problem": "المشكلة",
+    "goal": "الهدف",
+    "inputState": "المدخلات / الحالة",
+    "decisionQuestion": "سؤال القرار",
+    "questionKey": "مفتاح السؤال",
+    "optionsHeading": {
+      "choice": "الخيارات",
+      "score": "مستويات المقياس",
+      "noul": "ما يُعد نعم وما يُعد لا"
+    },
+    "outcomes": "النتائج المسموح بها",
+    "outcomesDescription": "يحددها الكود الخاص بك من الإجابة ودرجة ثقتها. أنت من يضع العتبات ويختبرها.",
+    "scenarios": "سيناريوهات أمثلة",
+    "scenariosNote": "عروض محددة مسبقًا. لا يُستدعى أي نموذج؛ النتيجة المعروضة حكم توضيحي.",
+    "exampleState": "حالة مثال",
+    "adaptedFrom": "مقتبس من {source}",
+    "illustrativeOutcome": "النتيجة",
+    "why": "السبب",
+    "betterTogether": "أفضل معًا مع",
+    "betterTogetherDescription": "مصنِّفات مكمِّلة وما يضيفه كل منها هنا.",
+    "combinedIn": "مدمج في",
+    "usedInChains": "مستخدم في السلاسل",
+    "stepOf": "الخطوة {number} من {total}",
+    "notInChains": "ليس جزءًا من أي سلسلة بعد.",
+    "sources": "المصادر",
+    "sourcesDescription": "الوثائق الأساسية التي يستند إليها هذا المصنِّف. السيناريوهات في هذه الصفحة توضيحية وليست من استخدام فعلي.",
+    "chainSourcesDescription": "الوثائق الأساسية التي تستند إليها هذه السلسلة.",
+    "referenceKinds": {
+      "documentation": "وثائق",
+      "pattern": "نمط",
+      "cookbook": "دليل تطبيقي",
+      "modelCard": "بطاقة النموذج",
+      "repository": "مستودع"
+    },
+    "guidance": "لاستخدامه جيدًا",
+    "requestDefinition": "تعريف الطلب",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (استضافة ذاتية)",
+    "requestSnippetNote": "صيغة الطلب مأخوذة من مرجع System One API؛ ويقبل خادم Kev نفس المحتوى. استبدل الحالة النموذجية ببياناتك. تتطلب الطلبات مفتاح API أو خادمًا خاصًا بك.",
+    "decisionChain": "سلسلة قرار",
+    "howItRuns": "كيف تعمل",
+    "scenarioPaths": "مسارات أمثلة",
+    "scenarioPathsNote": "اختر مسارًا محددًا مسبقًا لإبرازه في السلسلة. لا يُستدعى أي نموذج؛ النتائج توضيحية.",
+    "allBranches": "كل الفروع",
+    "stepLabel": "الخطوة {number}",
+    "endsAt": "ينتهي عند",
+    "steps": "الخطوات",
+    "entry": "البداية",
+    "asks": "يسأل:",
+    "receives": "يستقبل",
+    "fromInput": "المدخلات",
+    "fromStep": "من الخطوة {number}",
+    "branches": "الفروع",
+    "endpoints": "النهايات",
+    "terminalKinds": {
+      "automated": "تلقائي",
+      "human": "مراجعة بشرية",
+      "stop": "إيقاف",
+      "handoff": "تسليم"
+    },
+    "continuesIn": "يتابع في {chain}",
+    "aboutChain": "حول هذه السلسلة",
+    "goalAndInput": "الهدف والمدخلات",
+    "endpointDetails": "معنى كل نهاية",
+    "pathDetails": "ملاحظات الخطوات والمدخلات",
+    "stepDetails": "السؤال والمدخلات والملاحظات",
+    "form": {
+      "defaultReviewLabel": "يحتاج إلى مراجعة",
+      "defaultReviewWhen": "الثقة منخفضة أو الإجابة غير واضحة.",
+      "defaultOptionWhen": "الإجابة هي \"{option}\".",
+      "updated": "تم تحديث المصنِّف",
+      "created": "تم إنشاء المصنِّف",
+      "remove": "إزالة",
+      "editTitle": "تعديل المصنِّف",
+      "createTitle": "إنشاء مصنِّف",
+      "steps": "الخطوات",
+      "step": {
+        "basics": "الأساسيات",
+        "input": "المدخلات",
+        "question": "السؤال",
+        "outcomes": "النتائج",
+        "scenarios": "السيناريوهات",
+        "review": "المراجعة"
+      },
+      "stepHint": {
+        "basics": "سمِّ القرار واذكر المشكلة التي يحلها.",
+        "input": "صِف الحالة التي يرسلها تطبيقك مع كل طلب.",
+        "question": "اطرح سؤالًا واحدًا عن الحالة واذكر الإجابات الممكنة.",
+        "outcomes": "اربط الإجابات بالنتائج التي ينفذها الكود. أضف نتيجة للإجابات غير المؤكدة.",
+        "scenarios": "أضف أمثلة توضيحية. نتائجها من كتابتك وليست مخرجات النموذج.",
+        "review": "راجع المصنِّف قبل الحفظ. يُجري الخادم الفحوص نفسها."
+      },
+      "name": "الاسم",
+      "namePlaceholder": "مثال: أهلية الاسترداد",
+      "summary": "الملخص",
+      "summaryPlaceholder": "جملة أو جملتان عمّا يقرره المصنِّف",
+      "category": "الفئة",
+      "problemPlaceholder": "ما الذي يسوء دون هذا القرار؟",
+      "goalPlaceholder": "ما الذي يجب أن يحققه القرار؟",
+      "inputSummary": "ملخص المدخلات",
+      "inputSummaryPlaceholder": "مثال: تذكرة دعم مع سجل الطلبات",
+      "inputFields": "حقول المدخلات",
+      "inputFieldsHint": "أسماء قيم الحالة بصيغة snake_case",
+      "fieldName": "اسم الحقل",
+      "fieldDescription": "محتوى الحقل",
+      "addInputField": "إضافة حقل",
+      "questionType": "نوع السؤال",
+      "questionTypeHint": {
+        "choice": "يختار خيارًا واحدًا من قائمة",
+        "score": "يضع الحالة على مقياس مرتب",
+        "noul": "احتمال أن تكون عبارة نعم/لا صحيحة"
+      },
+      "question": "السؤال",
+      "questionPlaceholder": "مثال: أي فريق يجب أن يتولى هذه التذكرة؟",
+      "optionsHint": {
+        "choice": "يجب أن تكون مفاتيح الخيارات بصيغة snake_case. يحتاج كل خيار إلى نتيجة بالمعرّف نفسه.",
+        "score": "تُرقَّم المستويات من 0، الأدنى أولًا.",
+        "noul": "صِف ما يُعد نعم وما يُعد لا."
+      },
+      "optionKey": "مفتاح الخيار",
+      "optionDescription": "معنى الخيار",
+      "addOption": "إضافة خيار",
+      "addOutcomesForOptions": "إضافة نتيجة لكل خيار",
+      "outcomesHint": "المعرّفات بصيغة snake_case. النبرات: متابعة، حذر، مراجعة أو إيقاف.",
+      "outcomeId": "معرّف النتيجة",
+      "outcomeLabel": "التسمية",
+      "outcomeTone": "النبرة",
+      "tones": {
+        "proceed": "متابعة",
+        "caution": "حذر",
+        "review": "مراجعة",
+        "stop": "إيقاف"
+      },
+      "addOutcome": "إضافة نتيجة",
+      "onePerLine": "واحد في كل سطر",
+      "guidanceHint": "نصائح عملية لاستخدام الإجابة",
+      "caveatsHint": "حدود لا يجب أن يغفلها القارئ",
+      "scenarioTitle": "عنوان السيناريو",
+      "scenarioOutcome": "النتيجة",
+      "scenarioStatePlaceholder": "نص، أو كائن JSON مثل {\"message\": \"...\"}",
+      "scenarioState": "الحالة",
+      "scenarioRationale": "سبب هذه النتيجة",
+      "addScenario": "إضافة سيناريو",
+      "tags": "الكلمات المفتاحية",
+      "tagsPlaceholder": "مفصولة بفواصل، مثال: استرداد، مدفوعات",
+      "fixBeforeSaving": "أصلح هذه المشكلات قبل الحفظ:",
+      "readyToSave": "كل شيء جيد. هذا هو التعريف الذي سينسخه الناس:",
+      "back": "رجوع",
+      "next": "التالي",
+      "save": "حفظ التغييرات",
+      "create": "إنشاء المصنِّف"
+    },
+    "create": "مصنِّف جديد",
+    "edit": "تعديل",
+    "community": "المجتمع",
+    "private": "خاص",
+    "unlisted": "غير مدرج",
+    "copyJson": "نسخ JSON",
+    "suggestedDescription": "الفئة نفسها: مصنِّفات يمكنك دمجها مع هذا.",
+    "noSuggestions": "لا توجد مصنِّفات ذات صلة بعد.",
+    "emptyCatalog": "لا توجد مصنِّفات بعد. أنشئ الأول."
   },
   "bots": {
     "description": "بوتات وكلاء ذكاء اصطناعي جاهزة مع التعليمات والمهام الروتينية والمهارات. ثبّتها على OpenClaw أو AutoGPT أو OpenAI Dots أو Claude Duet أو Meta Muse أو Hermes Agent أو Grok Bot.",
@@ -1649,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "النسخة التفاعلية متاحة",
       "title": "هل تريد تجربة أكثر تفصيلاً وتفاعلية؟",
-      "description": "تعمق أكثر مع دليلنا التفاعلي الشامل الذي يضم 30 فصلاً وتمارين عملية وأمثلة من الواقع لإتقان كتابة الأوامر.",
+      "description": "تعمق أكثر مع دليلنا التفاعلي الشامل الذي يضم 31 فصلاً وتمارين عملية وأمثلة من الواقع لإتقان كتابة الأوامر.",
       "cta": "اقرأ الكتاب التفاعلي"
     },
     "generalTips": {
@@ -2119,7 +2353,7 @@
     "donate": "ادعم المشروع",
     "subtitle": "دليل تفاعلي لإنشاء أوامر واضحة وفعالة",
     "metaTitle": "دليل هندسة الأوامر: كتاب هندسة الأوامر التفاعلي",
-    "metaDescription": "أتقن هندسة أوامر الذكاء الاصطناعي مع هذا الدليل التفاعلي المجاني. تعلم أوامر ChatGPT، التفكير المتسلسل، التعلم بأمثلة قليلة والتقنيات المتقدمة. أكثر من 30 فصلاً مع أمثلة حقيقية.",
+    "metaDescription": "أتقن هندسة أوامر الذكاء الاصطناعي مع هذا الدليل التفاعلي المجاني. تعلم أوامر ChatGPT، التفكير المتسلسل، التعلم بأمثلة قليلة والتقنيات المتقدمة. أكثر من 31 فصلاً مع أمثلة حقيقية.",
     "interactiveGuideBy": "دليل تفاعلي من",
     "authorIntro": "مرحباً، أنا <author>فاتح قادر آكين</author>، منسق مستودع <repoLink>Awesome ChatGPT Prompts</repoLink> الشهير على GitHub و<siteName>prompts.chat</siteName>.",
     "bookDescription": "في هذا الدليل التفاعلي الشامل، ستكتشف استراتيجيات الخبراء لإنشاء أوامر ذكاء اصطناعي مقنعة تولد محادثات جذابة وفعالة. من فهم كيفية عمل نماذج الذكاء الاصطناعي إلى إتقان التقنيات المتقدمة مثل تسلسل الأوامر والأنظمة الوكيلة، يوفر لك هذا الكتاب الأدوات التي تحتاجها للارتقاء بتفاعلاتك مع الذكاء الاصطناعي.",
@@ -2141,7 +2375,7 @@
       "part4": "الجزء 4: أفضل الممارسات",
       "part5": "الجزء 5: حالات الاستخدام",
       "part6": "الجزء 6: الخاتمة",
-      "chapters": "30 فصلاً تفاعلياً"
+      "chapters": "31 فصلاً تفاعلياً"
     },
     "startReading": "ابدأ القراءة",
     "skipToChapter1": "انتقل إلى الفصل 1",
@@ -2213,7 +2447,8 @@
       "24-future-of-prompting": "مستقبل هندسة الأوامر",
       "27-tools-mcp-connectors": "الأدوات وMCP والموصلات",
       "26-the-harnesses": "أطر التشغيل (Harnesses)",
-      "28-persistent-bots": "البوتات الدائمة: وكلاء يواصلون العمل"
+      "28-persistent-bots": "البوتات الدائمة: وكلاء يواصلون العمل",
+      "28a-software-development-with-ai": "تطوير البرمجيات بالذكاء الاصطناعي"
     },
     "chapterDescriptions": {
       "00a-preface": "ملاحظة شخصية من المؤلف",
@@ -2248,7 +2483,8 @@
       "24-future-of-prompting": "الاتجاهات الناشئة والآفاق المستقبلية",
       "27-tools-mcp-connectors": "كيف تتيح الأدوات وMCP والموصلات للذكاء الاصطناعي الوصول إلى البيانات وتنفيذ الإجراءات",
       "26-the-harnesses": "كيف تربط أطر التشغيل بين النماذج والأوامر والمهارات والأدوات",
-      "28-persistent-bots": "كيف تستخدم البوتات الدائمة الذاكرة والمهام الروتينية والموافقات لمواصلة العمل"
+      "28-persistent-bots": "كيف تستخدم البوتات الدائمة الذاكرة والمهام الروتينية والموافقات لمواصلة العمل",
+      "28a-software-development-with-ai": "من الإكمال التلقائي إلى الوكلاء المستقلين: vibe coding، والهندسة الوكيلية، ومستوى الجهد، والمراجعة"
     },
     "interactive": {
       "tryIt": "جربها بنفسك",
@@ -2689,6 +2925,14 @@
       "description": "استكشف سير عمل متعدد الخطوات وسلاسل أوامر تُغذّي فيها كل خطوة الخطوة التالية. أعد استخدام تسلسلات مجرّبة لـ ChatGPT وClaude وتوليد الصور والفيديو.",
       "heading": "سير عمل الأوامر"
     },
+    "classifiers": {
+      "title": "مصنِّفات وسلاسل القرار لنماذج اتخاذ القرار بالذكاء الاصطناعي",
+      "description": "دليل لمصنِّفات قرار قابلة لإعادة الاستخدام لنماذج مثل Jev من TypeSafe ونموذج Kev مفتوح الأوزان: توجيه طلبات الدعم، والاسترداد، والإشراف على المحتوى، وتوجيه أدوات الوكلاء، والتحقق من الاستناد إلى المصادر، وإشارات حقن التعليمات، مع سلاسل تجمع بينها.",
+      "heading": "المصنِّفات",
+      "notFound": "لم يُعثر على المصنِّف",
+      "detailTitle": "مصنِّف {name}",
+      "chainTitle": "سلسلة قرار {name}"
+    },
     "bots": {
       "title": "بوتات وكلاء ذكاء اصطناعي جاهزة لـ OpenClaw وHermes وGrok",
       "description": "تصفّح بوتات وكلاء ذكاء اصطناعي جاهزة مع التعليمات والمهام المجدولة والمهارات، وثبّتها على OpenClaw أو AutoGPT أو OpenAI Dots أو Claude Duet أو Meta Muse أو Hermes Agent أو Grok Bot بنقرة واحدة.",
@@ -2778,6 +3022,87 @@
         "privateByDefault": "خاص افتراضيًا",
         "sameLink": "الرابط نفسه للتحديثات",
         "versionHistory": "سجل الإصدارات"
+      }
+    },
+    "soundboost": {
+      "label": "مولّد فيديو كليب بالذكاء الاصطناعي",
+      "description": "ارفع أغنيتك واحصل على فيديو كليب مصنوع لها.",
+      "cta": "جرّب لوحة قصة مجانية",
+      "features": {
+        "beat": "مونتاج على الإيقاع",
+        "lipSync": "مزامنة الشفاه",
+        "fullLength": "الطول الكامل"
+      }
+    },
+    "ironbee": {
+      "cta": "جرّب IronBee",
+      "verification": {
+        "label": "تم اختباره على طلب سحب في prompts.chat",
+        "description": "يختبر IronBee كل طلب سحب في متصفح حقيقي ويراجع الشيفرة، فتُكتشف الأخطاء قبل الدمج.",
+        "videoLabel": "IronBee يكتشف خطأ في طلب سحب على prompts.chat",
+        "features": {
+          "realBrowser": "متصفح حقيقي",
+          "codeReview": "مراجعة الشيفرة",
+          "everyPullRequest": "كل طلب سحب"
+        }
+      },
+      "codeReview": {
+        "label": "راجع طلب سحب في prompts.chat",
+        "description": "يراجع IronBee كل طلب سحب سطرًا بسطر، ويوضح متى سيظهر الخطأ، ويقترح الإصلاح.",
+        "videoLabel": "IronBee يراجع طلب سحب لـ prompts.chat على GitHub",
+        "features": {
+          "lineByLine": "سطرًا بسطر",
+          "whenItBreaks": "متى يتعطل",
+          "suggestedFix": "إصلاح مقترح"
+        }
+      },
+      "overview": {
+        "label": "ما يفعله IronBee لشيفرتك",
+        "description": "يراجع IronBee طلبات الدمج ويختبرها، ويحتفظ بويكي لشيفرتك، ويفحصها بحثًا عن ثغرات أمنية.",
+        "videoLabel": "منتجات IronBee الأربعة",
+        "products": {
+          "codeReview": "مراجعة الشيفرة",
+          "verification": "التحقق",
+          "codeWiki": "ويكي الشيفرة",
+          "codeSecurity": "أمان الشيفرة"
+        },
+        "slides": {
+          "severity": {
+            "high": "عالية",
+            "correctness": "الصحة",
+            "security": "الأمان"
+          },
+          "review": {
+            "title": "تخطَّ تأثير الفئة المحفوظة عندما يكون الوضع “edit”، لكي يحتفظ التعديل بفئة الـ prompt نفسها."
+          },
+          "verification": {
+            "preview": "معاينة طلب السحب #{number}",
+            "category": "الفئة",
+            "coding": "البرمجة",
+            "steps": {
+              "create": "إنشاء prompt في البرمجة",
+              "move": "نقله إلى الكتابة",
+              "stillOnCoding": "نموذج التعديل ما زال على البرمجة"
+            }
+          },
+          "wiki": {
+            "pages": "صفحة عن prompts.chat،",
+            "writtenFrom": "مكتوبة من <mono>{commit}</mono>",
+            "architecture": "البنية",
+            "areas": "{count, plural, zero {# مجال} one {مجال واحد} two {مجالان} few {# مجالات} many {# مجالًا} other {# مجال}} في الشيفرة",
+            "files": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+            "areaNames": {
+              "pagesAndRoutes": "الصفحات ومسارات API",
+              "promptComponents": "مكونات الـ prompts والواجهة",
+              "bots": "البوتات"
+            }
+          },
+          "security": {
+            "collaborator": "مساهم",
+            "workflow": "سير العمل",
+            "headCode": "شيفرة head في طلب السحب"
+          }
+        }
       }
     }
   }

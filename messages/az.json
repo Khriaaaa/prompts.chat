@@ -44,6 +44,7 @@
     "skills": "Bacarıqlar",
     "taste": "Taste",
     "workflows": "İş axınları",
+    "classifiers": "Təsnifatçılar",
     "categories": "Kateqoriyalar",
     "tags": "Etiketlər",
     "settings": "Parametrlər",
@@ -62,7 +63,8 @@
       "prompt": "Prompt",
       "skill": "Bacarıq",
       "bot": "Bot",
-      "team": "Komanda"
+      "team": "Komanda",
+      "classifier": "Təsnifatçı"
     }
   },
   "brand": {
@@ -497,6 +499,25 @@
       "added": "Əlavə edildi",
       "removed": "Silindi",
       "changed": "Dəyişdi"
+    },
+    "proposeClassifierTitle": "Bu təsnifatçıya dəyişiklik təklif et",
+    "proposeClassifierIntro": "Bu təsnifatçı üçün təkmilləşdirmələr təklif edin. Sahibi təklifinizi nəzərdən keçirir və təsdiq və ya rədd edə bilər.",
+    "backToClassifier": "Təsnifatçıya qayıt",
+    "classifierFields": {
+      "title": "Ad",
+      "summary": "Xülasə",
+      "category": "Kateqoriya",
+      "problem": "Problem",
+      "goal": "Məqsəd",
+      "input": "Giriş",
+      "question": "Sual",
+      "options": "Seçimlər",
+      "outcomes": "Nəticələr",
+      "scenarios": "Ssenarilər",
+      "guidance": "Təlimat",
+      "caveats": "Xəbərdarlıqlar",
+      "tags": "Açar sözlər",
+      "references": "Mənbələr"
     }
   },
   "categories": {
@@ -1008,6 +1029,219 @@
     "noWorkflowsDescription": "İş axınları digər promptlara ardıcıl olaraq bağlanan promptlardır. İş axını yaratmaq üçün prompt yaradın və əlaqələr əlavə edin.",
     "browsePrompts": "Promptlara Bax"
   },
+  "classifiers": {
+    "intro": "TypeSafe-in Jev modeli və açıq çəkili Kev kimi qərar modelləri üçün təkrar istifadə olunan qərar təsnifatçıları. Hər təsnifatçı vəziyyət haqqında bir məhdud sual verir və kodunuz cavaba əsasən hərəkət edir. Zəncirlər nəticələrə görə şaxələnərək onların necə birləşdiyini göstərir.",
+    "disclaimerTitle": "Təhsil kataloqu.",
+    "disclaimer": "Burada heç bir model çağırılmır. Nümunə nəticələr tədris üçün yazılmış izahedici qiymətləndirmələrdir; model çıxışı, bal və ya dəqiqlik iddiası deyil. Mənbəli sənədlər ayrıca qeyd olunur.",
+    "searchPlaceholder": "Təsnifatçı və zəncir axtar...",
+    "filterByCategory": "Kateqoriyaya görə süz",
+    "allCategories": "Hamısı",
+    "noResults": "Axtarışınıza uyğun təsnifatçı və ya zəncir yoxdur.",
+    "clearFilters": "Filtrləri təmizlə",
+    "classifiersHeading": "Təsnifatçılar",
+    "classifierCount": "{count, plural, other {# təsnifatçı}}",
+    "chainsHeading": "Qərar zəncirləri",
+    "chainCount": "{count, plural, other {# zəncir}}",
+    "chainsDescription": "Yuxarıdakı təsnifatçılardan təkrar istifadə edən, nəticələrə görə şaxələnən tam axınlar.",
+    "usedInChainCount": "{count, plural, =0 {Hələ heç bir zəncirdə istifadə olunmur} other {# zəncirdə istifadə olunur}}",
+    "stepCount": "{count, plural, other {# addım}}",
+    "endpointCount": "{count, plural, other {# son nöqtə}}",
+    "scenarioPathCount": "{count, plural, other {# nümunə yol}}",
+    "categories": {
+      "support": "Müştəri dəstəyi",
+      "refunds": "Geri ödənişlər",
+      "commerce": "Sifarişlər və qaytarmalar",
+      "logistics": "Logistika və çatdırılma",
+      "moderation": "Moderasiya",
+      "agents": "Agentlər",
+      "grounding": "Mənbəyə əsaslanma",
+      "security": "Təhlükəsizlik siqnalları",
+      "incidents": "İT və insidentlər",
+      "engineering": "Proqram təminatının buraxılışı",
+      "documents": "Sənədlər və e-poçt",
+      "research": "Rəy və tədqiqat",
+      "education": "Təhsil"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "Sabit siyahıdan ehtimal və etimadla bir seçim edir",
+      "scoreDescription": "Vəziyyəti ehtimal və etimadla sıralı şkalada yerləşdirir",
+      "noulDescription": "Bəli/xeyr ifadəsinin doğru olma ehtimalını qaytarır"
+    },
+    "illustrative": "İzahedici",
+    "illustrativeHint": "Tədris üçün yazılıb. Qeydə alınmış model çıxışı deyil.",
+    "sourced": "Mənbəli",
+    "backToCatalog": "Bütün təsnifatçılar",
+    "copyDefinition": "Tərifi kopyala",
+    "copyQuestion": "Sualı kopyala",
+    "copyOutcomes": "Nəticələri kopyala",
+    "copyLink": "Linki kopyala",
+    "copyRequest": "Sorğunu kopyala",
+    "caveats": "Nəzərə alınmalı məhdudiyyətlər",
+    "problem": "Problem",
+    "goal": "Məqsəd",
+    "inputState": "Giriş / vəziyyət",
+    "decisionQuestion": "Qərar sualı",
+    "questionKey": "Sual açarı",
+    "optionsHeading": {
+      "choice": "Seçimlər",
+      "score": "Şkala səviyyələri",
+      "noul": "Nə bəli, nə xeyr sayılır"
+    },
+    "outcomes": "İcazə verilən nəticələr",
+    "outcomesDescription": "Kodunuzda cavab və onun etimadına əsasən müəyyən edilir. Hədləri siz təyin edir və yoxlayırsınız.",
+    "scenarios": "Nümunə ssenarilər",
+    "scenariosNote": "Əvvəlcədən müəyyən edilmiş nümayişlər. Heç bir model çağırılmır; göstərilən nəticə izahedici qiymətləndirmədir.",
+    "exampleState": "Nümunə vəziyyət",
+    "adaptedFrom": "{source} mənbəyindən uyğunlaşdırılıb",
+    "illustrativeOutcome": "Nəticə",
+    "why": "Niyə",
+    "betterTogether": "Birlikdə daha yaxşı",
+    "betterTogetherDescription": "Tamamlayıcı təsnifatçılar və hər birinin burada əlavə etdiyi.",
+    "combinedIn": "Birləşdirildiyi yer",
+    "usedInChains": "İstifadə olunduğu zəncirlər",
+    "stepOf": "Addım {number} / {total}",
+    "notInChains": "Hələ heç bir zəncirin hissəsi deyil.",
+    "sources": "Mənbələr",
+    "sourcesDescription": "Bu təsnifatçının əsaslandığı ilkin sənədlər. Bu səhifədəki ssenarilər izahedicidir, real istifadədən götürülməyib.",
+    "chainSourcesDescription": "Bu zəncirin əsaslandığı ilkin sənədlər.",
+    "referenceKinds": {
+      "documentation": "Sənədlər",
+      "pattern": "Şablon",
+      "cookbook": "Resept",
+      "modelCard": "Model kartı",
+      "repository": "Repozitoriya"
+    },
+    "guidance": "Düzgün istifadə",
+    "requestDefinition": "Sorğu tərifi",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (öz serverinizdə)",
+    "requestSnippetNote": "Sorğu formatı System One API arayışından götürülüb; Kev serveri eyni gövdəni qəbul edir. Nümunə vəziyyəti öz məlumatlarınızla əvəz edin. Sorğular üçün öz API açarınız və ya serveriniz lazımdır.",
+    "decisionChain": "Qərar zənciri",
+    "howItRuns": "Necə işləyir",
+    "scenarioPaths": "Nümunə yollar",
+    "scenarioPathsNote": "Zəncirdə vurğulamaq üçün əvvəlcədən müəyyən edilmiş yolu seçin. Heç bir model çağırılmır; nəticələr izahedicidir.",
+    "allBranches": "Bütün şaxələr",
+    "stepLabel": "Addım {number}",
+    "endsAt": "Bitdiyi yer",
+    "steps": "Addımlar",
+    "entry": "Başlanğıc",
+    "asks": "Soruşur:",
+    "receives": "Qəbul edir",
+    "fromInput": "Giriş",
+    "fromStep": "{number}-ci addımdan",
+    "branches": "Şaxələr",
+    "endpoints": "Son nöqtələr",
+    "terminalKinds": {
+      "automated": "Avtomatik",
+      "human": "İnsan yoxlaması",
+      "stop": "Dayan",
+      "handoff": "Ötürmə"
+    },
+    "continuesIn": "{chain} ilə davam edir",
+    "aboutChain": "Bu zəncir haqqında",
+    "goalAndInput": "Məqsəd və giriş",
+    "endpointDetails": "Hər son nöqtənin mənası",
+    "pathDetails": "Addım qeydləri və giriş",
+    "stepDetails": "Sual, girişlər və qeydlər",
+    "form": {
+      "defaultReviewLabel": "Yoxlama lazımdır",
+      "defaultReviewWhen": "Etibar aşağıdır və ya cavab aydın deyil.",
+      "defaultOptionWhen": "Cavab \"{option}\"-dir.",
+      "updated": "Təsnifatçı yeniləndi",
+      "created": "Təsnifatçı yaradıldı",
+      "remove": "Sil",
+      "editTitle": "Təsnifatçını redaktə et",
+      "createTitle": "Təsnifatçı yarat",
+      "steps": "Addımlar",
+      "step": {
+        "basics": "Əsaslar",
+        "input": "Giriş",
+        "question": "Sual",
+        "outcomes": "Nəticələr",
+        "scenarios": "Ssenarilər",
+        "review": "Yoxlama"
+      },
+      "stepHint": {
+        "basics": "Qərarı adlandırın və hansı problemi həll etdiyini yazın.",
+        "input": "Tətbiqinizin hər sorğuda göndərdiyi vəziyyəti təsvir edin.",
+        "question": "Vəziyyət haqqında bir sual verin və mümkün cavabları sadalayın.",
+        "outcomes": "Cavabları kodunuzun icra etdiyi nəticələrə uyğunlaşdırın. Qeyri-müəyyən cavablar üçün bir nəticə əlavə edin.",
+        "scenarios": "İllüstrativ nümunələr əlavə edin. Nəticələri siz yazırsınız, model çıxışı deyil.",
+        "review": "Saxlamazdan əvvəl təsnifatçını yoxlayın. Server eyni yoxlamaları aparır."
+      },
+      "name": "Ad",
+      "namePlaceholder": "məs. Geri ödəniş hüququ",
+      "summary": "Xülasə",
+      "summaryPlaceholder": "Təsnifatçının nəyə qərar verdiyi barədə bir-iki cümlə",
+      "category": "Kateqoriya",
+      "problemPlaceholder": "Bu qərar olmadan nə səhv gedir?",
+      "goalPlaceholder": "Qərar nəyə nail olmalıdır?",
+      "inputSummary": "Giriş xülasəsi",
+      "inputSummaryPlaceholder": "məs. Sifariş tarixçəsi ilə dəstək bileti",
+      "inputFields": "Giriş sahələri",
+      "inputFieldsHint": "Vəziyyətdəki dəyərlərin snake_case adları",
+      "fieldName": "Sahə adı",
+      "fieldDescription": "Sahənin məzmunu",
+      "addInputField": "Sahə əlavə et",
+      "questionType": "Sual növü",
+      "questionTypeHint": {
+        "choice": "Siyahıdan bir seçim edir",
+        "score": "Vəziyyəti sıralı şkalaya yerləşdirir",
+        "noul": "Bəli/xeyr ifadəsinin doğru olma ehtimalı"
+      },
+      "question": "Sual",
+      "questionPlaceholder": "məs. Bu bileti hansı komanda həll etməlidir?",
+      "optionsHint": {
+        "choice": "Seçim açarları snake_case olmalıdır. Hər seçimin eyni id ilə nəticəsi olmalıdır.",
+        "score": "Səviyyələr 0-dan, ən aşağıdan başlayaraq nömrələnir.",
+        "noul": "Nəyin bəli, nəyin xeyr sayıldığını izah edin."
+      },
+      "optionKey": "Seçim açarı",
+      "optionDescription": "Seçimin mənası",
+      "addOption": "Seçim əlavə et",
+      "addOutcomesForOptions": "Hər seçim üçün nəticə əlavə et",
+      "outcomesHint": "Id-lər snake_case olur. Tonlar: davam, ehtiyat, yoxlama və ya dayan.",
+      "outcomeId": "Nəticə id-si",
+      "outcomeLabel": "Etiket",
+      "outcomeTone": "Ton",
+      "tones": {
+        "proceed": "Davam",
+        "caution": "Ehtiyat",
+        "review": "Yoxlama",
+        "stop": "Dayan"
+      },
+      "addOutcome": "Nəticə əlavə et",
+      "onePerLine": "Hər sətirdə bir",
+      "guidanceHint": "Cavabdan istifadə üçün praktik məsləhətlər",
+      "caveatsHint": "Oxucuların qaçırmamalı olduğu məhdudiyyətlər",
+      "scenarioTitle": "Ssenari başlığı",
+      "scenarioOutcome": "Nəticə",
+      "scenarioStatePlaceholder": "Mətn və ya {\"message\": \"...\"} kimi JSON obyekti",
+      "scenarioState": "Vəziyyət",
+      "scenarioRationale": "Niyə bu nəticə",
+      "addScenario": "Ssenari əlavə et",
+      "tags": "Açar sözlər",
+      "tagsPlaceholder": "Vergüllə ayrılmış, məs. geri ödənişlər, ödənişlər",
+      "fixBeforeSaving": "Saxlamazdan əvvəl bu problemləri düzəldin:",
+      "readyToSave": "Hər şey qaydasındadır. İnsanların kopyalayacağı tərif budur:",
+      "back": "Geri",
+      "next": "Növbəti",
+      "save": "Dəyişiklikləri saxla",
+      "create": "Təsnifatçı yarat"
+    },
+    "create": "Yeni təsnifatçı",
+    "edit": "Redaktə et",
+    "community": "İcma",
+    "private": "Gizli",
+    "unlisted": "Siyahıda deyil",
+    "copyJson": "JSON-u kopyala",
+    "suggestedDescription": "Eyni kateqoriya: bununla birləşdirə biləcəyiniz təsnifatçılar.",
+    "noSuggestions": "Hələ əlaqəli təsnifatçı yoxdur.",
+    "emptyCatalog": "Hələ təsnifatçı yoxdur. İlkini yaradın."
+  },
   "bots": {
     "description": "Təlimatları, rutinləri və bacarıqları olan hazır süni intellekt agent botları. Onları OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent və ya Grok Bot-a quraşdırın.",
     "count": "{count, plural, one {# bot} other {# bot}}",
@@ -1308,7 +1542,7 @@
     "commandLine": "Komanda Sətri",
     "extension": "Uzantı",
     "setupPrivateServer": "Şəxsi Serverinizi Qurun",
-    "beStargazer": "GitHub-da {count}{ordinal} ulduz verən olun",
+    "beStargazer": "GitHub-da {count} nömrəli ulduz verən olun",
     "ourHistory": "Tariximiz haqqında daha çox oxuyun",
     "browsePrompts": "Promptlara Bax",
     "viewFeed": "Lentə Bax",
@@ -1649,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "İnteraktiv Versiya Mövcuddur",
       "title": "Daha Ətraflı və İnteraktiv Təcrübə İstəyirsiniz?",
-      "description": "30 fəsil, praktiki təmrinlər və real dünya nümunələri ilə hərtarafəli interaktiv rəhbərimizlə AI prompt yazmağı mənimsaəyin.",
+      "description": "31 fəsil, praktiki təmrinlər və real dünya nümunələri ilə hərtarafəli interaktiv rəhbərimizlə AI prompt yazmağı mənimsaəyin.",
       "cta": "İnteraktiv Kitabı Oxuyun"
     },
     "generalTips": {
@@ -2119,7 +2353,7 @@
     "donate": "Layihəni dəstəkləyin",
     "subtitle": "Aydın və Effektiv Promptlar Yaratmaq üçün İnteraktiv Bələdçi",
     "metaTitle": "Prompt Mühəndisliyi Bələdçisi: İnteraktiv Prompting Kitabı",
-    "metaDescription": "Bu pulsuz, interaktiv bələdçi ilə AI prompt mühəndisliyini mənimsəyin. ChatGPT promptları, düşüncə zənciri, az nümunə ilə öyrənmə və qabaqcıl texnikaları öyrənin. Real nümunələrlə 30+ fəsil.",
+    "metaDescription": "Bu pulsuz, interaktiv bələdçi ilə AI prompt mühəndisliyini mənimsəyin. ChatGPT promptları, düşüncə zənciri, az nümunə ilə öyrənmə və qabaqcıl texnikaları öyrənin. Real nümunələrlə 31+ fəsil.",
     "interactiveGuideBy": "İnteraktiv Bələdçi",
     "authorIntro": "Salam, mən <author>Fatih Kadir Akın</author>-am, GitHub-da populyar <repoLink>Awesome ChatGPT Prompts</repoLink> deposunun və <siteName>prompts.chat</siteName> saytının yaradıcısıyam.",
     "bookDescription": "Bu hərtərəfli və interaktiv bələdçidə, cəlbedici və effektiv söhbətlər aparan AI promptları yaratmaq üçün ekspert strategiyaları kəşf edəcəksiniz. AI modellərinin necə işlədiyini anlamaqdan prompt zəncirləmə və agent sistemləri kimi qabaqcıl texnikalara qədər, bu kitab AI qarşılıqlı əlaqələrinizi növbəti səviyyəyə çatdırmaq üçün lazım olan alətləri təqdim edir.",
@@ -2141,7 +2375,7 @@
       "part4": "Hissə 4: Ən Yaxşı Təcrübələr",
       "part5": "Hissə 5: İstifadə Halları",
       "part6": "Hissə 6: Nəticə",
-      "chapters": "30 İnteraktiv Fəsil"
+      "chapters": "31 İnteraktiv Fəsil"
     },
     "startReading": "Oxumağa Başla",
     "skipToChapter1": "1-ci Fəsilə Keç",
@@ -2213,7 +2447,8 @@
       "24-future-of-prompting": "Promptinqin Gələcəyi",
       "27-tools-mcp-connectors": "Alətlər, MCP və konnektorlar",
       "26-the-harnesses": "Harness-lər",
-      "28-persistent-bots": "Daim İşləyən Botlar: İşi Davam Etdirən Agentlər"
+      "28-persistent-bots": "Daim İşləyən Botlar: İşi Davam Etdirən Agentlər",
+      "28a-software-development-with-ai": "Süni İntellektlə Proqram Təminatı Hazırlamaq"
     },
     "chapterDescriptions": {
       "00a-preface": "Müəllifdən şəxsi qeyd",
@@ -2248,7 +2483,8 @@
       "24-future-of-prompting": "Yüksələn tendensiyalar və gələcəyə baxış",
       "27-tools-mcp-connectors": "Alətlər, MCP və konnektorlar AI-a məlumatlara çıxış və əməliyyat imkanı necə verir",
       "26-the-harnesses": "Harness-lər modelləri, promptları, bacarıqları və alətləri necə birləşdirir",
-      "28-persistent-bots": "Davamlı botlar işləməyə davam etmək üçün yaddaşdan, rutinlərdən və təsdiqlərdən necə istifadə edir"
+      "28-persistent-bots": "Davamlı botlar işləməyə davam etmək üçün yaddaşdan, rutinlərdən və təsdiqlərdən necə istifadə edir",
+      "28a-software-development-with-ai": "Tab ilə tamamlamadan avtonom agentlərə: vibe coding, agent mühəndisliyi, səy və nəzərdən keçirmə"
     },
     "interactive": {
       "tryIt": "Özünüz Sınayın",
@@ -2703,6 +2939,14 @@
       "description": "Hər addımın növbətisini qidalandırdığı çoxaddımlı AI iş axınları və prompt zəncirləri. ChatGPT, Claude, şəkil və video üçün sınanmış ardıcıllıqlardan yararlanın.",
       "heading": "Prompt İş Axınları"
     },
+    "classifiers": {
+      "title": "Süni intellekt qərar modelləri üçün qərar təsnifatçıları və zəncirləri",
+      "description": "TypeSafe-in Jev modeli və açıq çəkili Kev kimi modellər üçün təkrar istifadə olunan qərar təsnifatçıları kataloqu: dəstək marşrutlaşdırması, geri ödənişlər, moderasiya, agent alət seçimi, mənbəyə əsaslanma və prompt inyeksiyası siqnalları, həmçinin onları birləşdirən zəncirlər.",
+      "heading": "Təsnifatçılar",
+      "notFound": "Təsnifatçı tapılmadı",
+      "detailTitle": "{name} təsnifatçısı",
+      "chainTitle": "{name} qərar zənciri"
+    },
     "bots": {
       "title": "OpenClaw, Hermes və Grok üçün hazır süni intellekt agent botları",
       "description": "Təlimatları, planlaşdırılmış rutinləri və bacarıqları olan hazır süni intellekt agent botlarına baxın və onları bir kliklə OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent və ya Grok Bot-a quraşdırın.",
@@ -2792,6 +3036,87 @@
         "privateByDefault": "Defolt olaraq gizli",
         "sameLink": "Yeniləmələr üçün eyni keçid",
         "versionHistory": "Versiya tarixçəsi"
+      }
+    },
+    "soundboost": {
+      "label": "Süni intellektli musiqi videosu generatoru",
+      "description": "Mahnınızı yükləyin və onun üçün hazırlanmış musiqi videosu alın.",
+      "cta": "Pulsuz storyboard sınayın",
+      "features": {
+        "beat": "Ritmə uyğun montaj",
+        "lipSync": "Dodaq sinxronu",
+        "fullLength": "Tam uzunluq"
+      }
+    },
+    "ironbee": {
+      "cta": "IronBee-ni sınayın",
+      "verification": {
+        "label": "prompts.chat pull request-i üzərində sınaqdan keçirilib",
+        "description": "IronBee hər pull request-i real brauzerdə sınayır və kodunu yoxlayır, beləliklə xətalar birləşdirmədən əvvəl tapılır.",
+        "videoLabel": "IronBee prompts.chat pull request-ində xəta tapır",
+        "features": {
+          "realBrowser": "Real brauzer",
+          "codeReview": "Kod yoxlaması",
+          "everyPullRequest": "Hər pull request"
+        }
+      },
+      "codeReview": {
+        "label": "prompts.chat pull request-ini yoxladı",
+        "description": "IronBee hər pull request-i sətir-sətir yoxlayır, xətanın nə vaxt üzə çıxacağını deyir və düzəlişi təklif edir.",
+        "videoLabel": "IronBee GitHub-da prompts.chat pull request-ini yoxlayır",
+        "features": {
+          "lineByLine": "Sətir-sətir",
+          "whenItBreaks": "Nə vaxt pozulur",
+          "suggestedFix": "Təklif olunan düzəliş"
+        }
+      },
+      "overview": {
+        "label": "IronBee kodunuz üçün nə edir",
+        "description": "IronBee pull request-lərinizi yoxlayır və test edir, kodunuzun wiki-sini aparır və təhlükəsizlik boşluqlarını axtarır.",
+        "videoLabel": "IronBee-nin dörd məhsulu",
+        "products": {
+          "codeReview": "Kod yoxlaması",
+          "verification": "Doğrulama",
+          "codeWiki": "Kod wiki-si",
+          "codeSecurity": "Kod təhlükəsizliyi"
+        },
+        "slides": {
+          "severity": {
+            "high": "Yüksək",
+            "correctness": "düzgünlük",
+            "security": "təhlükəsizlik"
+          },
+          "review": {
+            "title": "Rejim “edit” olduqda yadda saxlanmış kateqoriya effektini keç ki, redaktədə prompt öz kateqoriyasını saxlasın."
+          },
+          "verification": {
+            "preview": "#{number} pull request-in önizləməsi",
+            "category": "Kateqoriya",
+            "coding": "Proqramlaşdırma",
+            "steps": {
+              "create": "Proqramlaşdırmada prompt yarat",
+              "move": "Yazıya köçür",
+              "stillOnCoding": "Redaktə forması hələ Proqramlaşdırmada"
+            }
+          },
+          "wiki": {
+            "pages": "səhifə, prompts.chat üçün,",
+            "writtenFrom": "<mono>{commit}</mono> commit-indən yazılıb",
+            "architecture": "Arxitektura",
+            "areas": "kodun {count} sahəsi",
+            "files": "{count} fayl",
+            "areaNames": {
+              "pagesAndRoutes": "Səhifələr və API marşrutları",
+              "promptComponents": "Prompt və UI komponentləri",
+              "bots": "Botlar"
+            }
+          },
+          "security": {
+            "collaborator": "Əməkdaş",
+            "workflow": "Workflow",
+            "headCode": "PR-ın head kodu"
+          }
+        }
       }
     }
   }

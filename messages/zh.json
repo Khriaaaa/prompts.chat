@@ -44,6 +44,7 @@
     "skills": "技能",
     "taste": "Taste",
     "workflows": "工作流程",
+    "classifiers": "分类器",
     "categories": "分类",
     "tags": "标签",
     "settings": "设置",
@@ -62,7 +63,8 @@
       "prompt": "提示词",
       "skill": "技能",
       "bot": "机器人",
-      "team": "团队"
+      "team": "团队",
+      "classifier": "分类器"
     }
   },
   "brand": {
@@ -497,6 +499,25 @@
       "added": "已添加",
       "removed": "已移除",
       "changed": "已更改"
+    },
+    "proposeClassifierTitle": "为此分类器提议修改",
+    "proposeClassifierIntro": "为此分类器提出改进建议。所有者会审核你的提议，并可批准或拒绝。",
+    "backToClassifier": "返回分类器",
+    "classifierFields": {
+      "title": "名称",
+      "summary": "摘要",
+      "category": "分类",
+      "problem": "问题背景",
+      "goal": "目标",
+      "input": "输入",
+      "question": "问题",
+      "options": "选项",
+      "outcomes": "结果",
+      "scenarios": "场景",
+      "guidance": "指南",
+      "caveats": "注意事项",
+      "tags": "关键词",
+      "references": "来源"
     }
   },
   "categories": {
@@ -1007,6 +1028,219 @@
     "noWorkflows": "暂无工作流程",
     "noWorkflowsDescription": "工作流程是按顺序连接到其他提示词的提示词。创建一个提示词并添加连接以构建工作流程。",
     "browsePrompts": "浏览提示词"
+  },
+  "classifiers": {
+    "intro": "适用于 TypeSafe 的 Jev 和开放权重的 Kev 等决策模型的可复用决策分类器。每个分类器针对一个状态提出一个有界问题，由你的代码根据答案采取行动。决策链展示它们如何组合，并根据结果分支。",
+    "disclaimerTitle": "教学目录。",
+    "disclaimer": "此处不会调用任何模型。示例结果是为教学编写的说明性判断，并非模型输出、分数或准确率声明。有来源的文档会单独标注。",
+    "searchPlaceholder": "搜索分类器和决策链...",
+    "filterByCategory": "按类别筛选",
+    "allCategories": "全部",
+    "noResults": "没有与搜索匹配的分类器或决策链。",
+    "clearFilters": "清除筛选",
+    "classifiersHeading": "分类器",
+    "classifierCount": "{count, plural, other {# 个分类器}}",
+    "chainsHeading": "决策链",
+    "chainCount": "{count, plural, other {# 条决策链}}",
+    "chainsDescription": "复用上述分类器、按结果分支的完整流程。",
+    "usedInChainCount": "{count, plural, =0 {尚未用于任何决策链} other {用于 # 条决策链}}",
+    "stepCount": "{count, plural, other {# 个步骤}}",
+    "endpointCount": "{count, plural, other {# 个终点}}",
+    "scenarioPathCount": "{count, plural, other {# 条示例路径}}",
+    "categories": {
+      "support": "客户支持",
+      "refunds": "退款",
+      "commerce": "订单与退货",
+      "logistics": "物流与配送",
+      "moderation": "内容审核",
+      "agents": "智能体",
+      "grounding": "依据检查",
+      "security": "安全信号",
+      "incidents": "IT 与故障",
+      "engineering": "软件交付",
+      "documents": "文档与邮件",
+      "research": "反馈与调研",
+      "education": "教育"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "从固定列表中选择一个选项，并给出概率和置信度",
+      "scoreDescription": "将状态放在有序量表上，并给出概率和置信度",
+      "noulDescription": "返回某个是/否陈述为真的概率"
+    },
+    "illustrative": "示意",
+    "illustrativeHint": "为教学而编写，并非记录的模型输出。",
+    "sourced": "有来源",
+    "backToCatalog": "所有分类器",
+    "copyDefinition": "复制定义",
+    "copyQuestion": "复制问题",
+    "copyOutcomes": "复制结果",
+    "copyLink": "复制链接",
+    "copyRequest": "复制请求",
+    "caveats": "需要注意的限制",
+    "problem": "问题",
+    "goal": "目标",
+    "inputState": "输入 / 状态",
+    "decisionQuestion": "决策问题",
+    "questionKey": "问题键",
+    "optionsHeading": {
+      "choice": "选项",
+      "score": "量表等级",
+      "noul": "什么算是、什么算否"
+    },
+    "outcomes": "允许的结果",
+    "outcomesDescription": "由你的代码根据答案及其置信度决定。阈值由你设置并测试。",
+    "scenarios": "示例场景",
+    "scenariosNote": "预定义的演示。不会调用任何模型；显示的结果是示意性判断。",
+    "exampleState": "示例状态",
+    "adaptedFrom": "改编自 {source}",
+    "illustrativeOutcome": "结果",
+    "why": "原因",
+    "betterTogether": "搭配使用更佳",
+    "betterTogetherDescription": "互补的分类器，以及它们各自在此处带来的价值。",
+    "combinedIn": "组合于",
+    "usedInChains": "所属决策链",
+    "stepOf": "第 {number} 步，共 {total} 步",
+    "notInChains": "尚未加入任何决策链。",
+    "sources": "来源",
+    "sourcesDescription": "此分类器所依据的一手文档。本页场景为示意，并非来自生产使用。",
+    "chainSourcesDescription": "此决策链所依据的一手文档。",
+    "referenceKinds": {
+      "documentation": "文档",
+      "pattern": "模式",
+      "cookbook": "示例教程",
+      "modelCard": "模型卡",
+      "repository": "代码仓库"
+    },
+    "guidance": "使用建议",
+    "requestDefinition": "请求定义",
+    "hostedJev": "Jev（TypeSafe）",
+    "selfHostedKev": "Kev（自托管）",
+    "requestSnippetNote": "请求格式来自 System One API 参考；Kev 服务器接受相同的请求体。请用你自己的数据替换占位状态。发送请求需要你自己的 API 密钥或服务器。",
+    "decisionChain": "决策链",
+    "howItRuns": "运行方式",
+    "scenarioPaths": "示例路径",
+    "scenarioPathsNote": "选择一条预定义路径以在决策链中高亮显示。不会调用任何模型；结果仅为示意。",
+    "allBranches": "所有分支",
+    "stepLabel": "第 {number} 步",
+    "endsAt": "终点",
+    "steps": "步骤",
+    "entry": "起点",
+    "asks": "提问：",
+    "receives": "接收",
+    "fromInput": "输入",
+    "fromStep": "来自第 {number} 步",
+    "branches": "分支",
+    "endpoints": "终点",
+    "terminalKinds": {
+      "automated": "自动处理",
+      "human": "人工审核",
+      "stop": "停止",
+      "handoff": "移交"
+    },
+    "continuesIn": "在 {chain} 中继续",
+    "aboutChain": "关于此决策链",
+    "goalAndInput": "目标与输入",
+    "endpointDetails": "各终点的含义",
+    "pathDetails": "步骤说明与输入",
+    "stepDetails": "问题、输入与说明",
+    "form": {
+      "defaultReviewLabel": "需要审核",
+      "defaultReviewWhen": "置信度低或答案不明确。",
+      "defaultOptionWhen": "答案为“{option}”。",
+      "updated": "分类器已更新",
+      "created": "分类器已创建",
+      "remove": "移除",
+      "editTitle": "编辑分类器",
+      "createTitle": "创建分类器",
+      "steps": "步骤",
+      "step": {
+        "basics": "基本信息",
+        "input": "输入",
+        "question": "问题",
+        "outcomes": "结果",
+        "scenarios": "场景",
+        "review": "检查"
+      },
+      "stepHint": {
+        "basics": "为决策命名，并说明它解决什么问题。",
+        "input": "描述应用在每次请求中发送的状态。",
+        "question": "就状态提出一个问题，并列出可能的答案。",
+        "outcomes": "把答案映射到代码要执行的结果。为不确定的答案保留一个结果。",
+        "scenarios": "添加示例场景。结果由你编写，不是模型输出。",
+        "review": "保存前检查分类器。服务器会执行相同的检查。"
+      },
+      "name": "名称",
+      "namePlaceholder": "例如：退款资格",
+      "summary": "摘要",
+      "summaryPlaceholder": "用一两句话说明分类器决定什么",
+      "category": "分类",
+      "problemPlaceholder": "没有这个决策会出什么问题？",
+      "goalPlaceholder": "这个决策要达成什么？",
+      "inputSummary": "输入概述",
+      "inputSummaryPlaceholder": "例如：带订单历史的客服工单",
+      "inputFields": "输入字段",
+      "inputFieldsHint": "状态中各值的 snake_case 名称",
+      "fieldName": "字段名",
+      "fieldDescription": "字段内容",
+      "addInputField": "添加字段",
+      "questionType": "问题类型",
+      "questionTypeHint": {
+        "choice": "从列表中选择一个选项",
+        "score": "把状态放到有序评分表上",
+        "noul": "是/否陈述为真的概率"
+      },
+      "question": "问题",
+      "questionPlaceholder": "例如：哪个团队应处理这个工单？",
+      "optionsHint": {
+        "choice": "选项键必须是 snake_case。每个选项都需要一个同 id 的结果。",
+        "score": "等级从 0 开始编号，最低的在前。",
+        "noul": "说明什么算“是”，什么算“否”。"
+      },
+      "optionKey": "选项键",
+      "optionDescription": "选项含义",
+      "addOption": "添加选项",
+      "addOutcomesForOptions": "为每个选项添加结果",
+      "outcomesHint": "id 使用 snake_case。语气：继续、谨慎、审核或停止。",
+      "outcomeId": "结果 id",
+      "outcomeLabel": "标签",
+      "outcomeTone": "语气",
+      "tones": {
+        "proceed": "继续",
+        "caution": "谨慎",
+        "review": "审核",
+        "stop": "停止"
+      },
+      "addOutcome": "添加结果",
+      "onePerLine": "每行一条",
+      "guidanceHint": "使用答案的实用建议",
+      "caveatsHint": "读者不能忽略的限制",
+      "scenarioTitle": "场景标题",
+      "scenarioOutcome": "结果",
+      "scenarioStatePlaceholder": "文本，或 {\"message\": \"...\"} 这样的 JSON 对象",
+      "scenarioState": "状态",
+      "scenarioRationale": "为什么是这个结果",
+      "addScenario": "添加场景",
+      "tags": "关键词",
+      "tagsPlaceholder": "用逗号分隔，例如：退款, 支付",
+      "fixBeforeSaving": "保存前请修正以下问题：",
+      "readyToSave": "一切正常。这是大家会复制的定义：",
+      "back": "返回",
+      "next": "下一步",
+      "save": "保存更改",
+      "create": "创建分类器"
+    },
+    "create": "新建分类器",
+    "edit": "编辑",
+    "community": "社区",
+    "private": "私密",
+    "unlisted": "未列出",
+    "copyJson": "复制 JSON",
+    "suggestedDescription": "同一分类：可与此分类器组合使用的分类器。",
+    "noSuggestions": "还没有相关的分类器。",
+    "emptyCatalog": "还没有分类器。创建第一个吧。"
   },
   "bots": {
     "description": "现成的 AI 智能体机器人，包含指令、例行任务和技能。可安装到 OpenClaw、AutoGPT、OpenAI Dots、Claude Duet、Meta Muse、Hermes Agent 或 Grok Bot。",
@@ -1649,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "互动版本已上线",
       "title": "想要更详细的互动体验？",
-      "description": "通过我们包含30章内容、实践练习和真实案例的综合互动指南，深入掌握AI提示词技巧。",
+      "description": "通过我们包含31章内容、实践练习和真实案例的综合互动指南，深入掌握AI提示词技巧。",
       "cta": "阅读互动电子书"
     },
     "generalTips": {
@@ -2119,7 +2353,7 @@
     "donate": "支持项目",
     "subtitle": "创建清晰有效提示词的互动指南",
     "metaTitle": "提示词工程指南：互动提示词工程之书",
-    "metaDescription": "通过这本免费互动指南掌握AI提示词工程。学习ChatGPT提示词、思维链推理、少样本学习和高级技术。30+章节配有真实示例。",
+    "metaDescription": "通过这本免费互动指南掌握AI提示词工程。学习ChatGPT提示词、思维链推理、少样本学习和高级技术。31+章节配有真实示例。",
     "interactiveGuideBy": "互动指南 by",
     "authorIntro": "你好，我是<author>Fatih Kadir Akın</author>，GitHub上热门<repoLink>Awesome ChatGPT Prompts</repoLink>仓库和<siteName>prompts.chat</siteName>的策展人。",
     "bookDescription": "在这本全面的互动指南中，你将发现创建引人入胜的AI提示词的专家策略，这些提示词能够产生有效的对话。从理解AI模型的工作原理到掌握提示词链和代理系统等高级技术，这本书为你提供了将AI交互提升到新水平所需的工具。",
@@ -2141,7 +2375,7 @@
       "part4": "第4部分：最佳实践",
       "part5": "第5部分：用例",
       "part6": "第6部分：结论",
-      "chapters": "30个互动章节"
+      "chapters": "31个互动章节"
     },
     "startReading": "开始阅读",
     "skipToChapter1": "跳至第1章",
@@ -2213,7 +2447,8 @@
       "24-future-of-prompting": "提示词工程的未来",
       "27-tools-mcp-connectors": "工具、MCP 与连接器",
       "26-the-harnesses": "运行框架（Harnesses）",
-      "28-persistent-bots": "常驻机器人：持续工作的智能体"
+      "28-persistent-bots": "常驻机器人：持续工作的智能体",
+      "28a-software-development-with-ai": "用 AI 开发软件"
     },
     "chapterDescriptions": {
       "00a-preface": "作者的个人说明",
@@ -2248,7 +2483,8 @@
       "24-future-of-prompting": "新兴趋势和未来展望",
       "27-tools-mcp-connectors": "工具、MCP 和连接器如何让 AI 访问数据并执行操作",
       "26-the-harnesses": "运行框架如何连接模型、提示词、技能和工具",
-      "28-persistent-bots": "持久机器人如何利用记忆、例行任务和审批持续工作"
+      "28-persistent-bots": "持久机器人如何利用记忆、例行任务和审批持续工作",
+      "28a-software-development-with-ai": "从 Tab 补全到自主智能体：氛围编程、智能体工程、推理强度与审查"
     },
     "interactive": {
       "tryIt": "自己试试",
@@ -2691,6 +2927,14 @@
       "description": "探索多步骤AI提示词工作流和提示词链，每一步的输出都会作为下一步的输入。复用经过验证的流程，用于ChatGPT、Claude以及图像和视频生成。",
       "heading": "提示词工作流"
     },
+    "classifiers": {
+      "title": "面向 AI 决策模型的决策分类器与决策链",
+      "description": "一套可复用的决策分类器目录，适用于 TypeSafe 的 Jev 和开放权重的 Kev 等模型：工单分流、退款、内容审核、智能体工具路由、答案依据检查和提示注入信号，以及将它们组合起来的决策链。",
+      "heading": "分类器",
+      "notFound": "未找到分类器",
+      "detailTitle": "{name} 分类器",
+      "chainTitle": "{name} 决策链"
+    },
     "bots": {
       "title": "适用于 OpenClaw、Hermes 和 Grok 的现成 AI 智能体机器人",
       "description": "浏览包含指令、定时任务和技能的现成 AI 智能体机器人，一键安装到 OpenClaw、AutoGPT、OpenAI Dots、Claude Duet、Meta Muse、Hermes Agent 或 Grok Bot。",
@@ -2780,6 +3024,87 @@
         "privateByDefault": "默认私有",
         "sameLink": "更新始终同一链接",
         "versionHistory": "版本历史"
+      }
+    },
+    "soundboost": {
+      "label": "AI 音乐视频生成器",
+      "description": "上传你的歌曲，获得为它量身打造的音乐视频。",
+      "cta": "免费试用分镜",
+      "features": {
+        "beat": "踩点剪辑",
+        "lipSync": "口型同步",
+        "fullLength": "完整长度"
+      }
+    },
+    "ironbee": {
+      "cta": "试用 IronBee",
+      "verification": {
+        "label": "已在 prompts.chat 的拉取请求上测试",
+        "description": "IronBee 在真实浏览器中测试每个拉取请求并审查代码，让问题在合并前被发现。",
+        "videoLabel": "IronBee 在 prompts.chat 的拉取请求中发现问题",
+        "features": {
+          "realBrowser": "真实浏览器",
+          "codeReview": "代码审查",
+          "everyPullRequest": "每个拉取请求"
+        }
+      },
+      "codeReview": {
+        "label": "审查了 prompts.chat 的拉取请求",
+        "description": "IronBee 逐行审查每个拉取请求，说明问题何时出现，并给出修复建议。",
+        "videoLabel": "IronBee 在 GitHub 上审查 prompts.chat 的拉取请求",
+        "features": {
+          "lineByLine": "逐行审查",
+          "whenItBreaks": "何时出错",
+          "suggestedFix": "修复建议"
+        }
+      },
+      "overview": {
+        "label": "IronBee 能为你的代码做什么",
+        "description": "IronBee 审查并测试你的拉取请求，维护代码 wiki，并扫描安全问题。",
+        "videoLabel": "IronBee 的四款产品",
+        "products": {
+          "codeReview": "代码审查",
+          "verification": "验证",
+          "codeWiki": "代码 wiki",
+          "codeSecurity": "代码安全"
+        },
+        "slides": {
+          "severity": {
+            "high": "高",
+            "correctness": "正确性",
+            "security": "安全"
+          },
+          "review": {
+            "title": "当模式为“edit”时跳过记忆分类的 effect，让编辑时保留提示词自己的分类。"
+          },
+          "verification": {
+            "preview": "拉取请求 #{number} 的预览",
+            "category": "分类",
+            "coding": "编程",
+            "steps": {
+              "create": "在编程中创建提示词",
+              "move": "移到写作",
+              "stillOnCoding": "编辑表单仍是编程"
+            }
+          },
+          "wiki": {
+            "pages": "页，关于 prompts.chat，",
+            "writtenFrom": "基于 <mono>{commit}</mono> 生成",
+            "architecture": "架构",
+            "areas": "代码的 {count} 个领域",
+            "files": "{count} 个文件",
+            "areaNames": {
+              "pagesAndRoutes": "页面和 API 路由",
+              "promptComponents": "提示词与 UI 组件",
+              "bots": "机器人"
+            }
+          },
+          "security": {
+            "collaborator": "协作者",
+            "workflow": "工作流",
+            "headCode": "PR head 代码"
+          }
+        }
       }
     }
   }

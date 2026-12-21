@@ -44,6 +44,7 @@
     "skills": "Yetenekler",
     "taste": "Taste",
     "workflows": "Akışlar",
+    "classifiers": "Sınıflandırıcılar",
     "categories": "Kategoriler",
     "tags": "Etiketler",
     "settings": "Ayarlar",
@@ -62,7 +63,8 @@
       "prompt": "Prompt",
       "skill": "Yetenek",
       "bot": "Bot",
-      "team": "Takım"
+      "team": "Takım",
+      "classifier": "Sınıflandırıcı"
     }
   },
   "brand": {
@@ -497,6 +499,25 @@
       "added": "Eklendi",
       "removed": "Kaldırıldı",
       "changed": "Değişti"
+    },
+    "proposeClassifierTitle": "Bu sınıflandırıcı için değişiklik öner",
+    "proposeClassifierIntro": "Bu sınıflandırıcı için iyileştirmeler önerin. Sahibi önerinizi inceler ve onaylayabilir veya reddedebilir.",
+    "backToClassifier": "Sınıflandırıcıya dön",
+    "classifierFields": {
+      "title": "Ad",
+      "summary": "Özet",
+      "category": "Kategori",
+      "problem": "Sorun",
+      "goal": "Hedef",
+      "input": "Girdi",
+      "question": "Soru",
+      "options": "Seçenekler",
+      "outcomes": "Sonuçlar",
+      "scenarios": "Senaryolar",
+      "guidance": "Rehber",
+      "caveats": "Uyarılar",
+      "tags": "Anahtar kelimeler",
+      "references": "Kaynaklar"
     }
   },
   "categories": {
@@ -1007,6 +1028,219 @@
     "noWorkflows": "Henüz akış yok",
     "noWorkflowsDescription": "Akışlar, diğer promptlara sıralı olarak bağlanan promptlardır. Bir akış oluşturmak için bir prompt oluşturun ve bağlantılar ekleyin.",
     "browsePrompts": "Promptlara Göz At"
+  },
+  "classifiers": {
+    "intro": "TypeSafe'in Jev'i ve açık ağırlıklı Kev gibi karar modelleri için yeniden kullanılabilir karar sınıflandırıcıları. Her sınıflandırıcı bir durum hakkında tek bir sınırlı soru sorar ve kodunuz yanıta göre hareket eder. Zincirler, sonuçlara göre dallanarak bunların nasıl birleştiğini gösterir.",
+    "disclaimerTitle": "Eğitim amaçlı katalog.",
+    "disclaimer": "Burada hiçbir model çağrılmaz. Örnek sonuçlar öğretim amacıyla yazılmış açıklayıcı değerlendirmelerdir; model çıktısı, skor ya da doğruluk iddiası değildir. Kaynaklı belgeler ayrıca etiketlenir.",
+    "searchPlaceholder": "Sınıflandırıcı ve zincir ara...",
+    "filterByCategory": "Kategoriye göre filtrele",
+    "allCategories": "Tümü",
+    "noResults": "Aramanızla eşleşen sınıflandırıcı veya zincir yok.",
+    "clearFilters": "Filtreleri temizle",
+    "classifiersHeading": "Sınıflandırıcılar",
+    "classifierCount": "{count, plural, other {# sınıflandırıcı}}",
+    "chainsHeading": "Karar zincirleri",
+    "chainCount": "{count, plural, other {# zincir}}",
+    "chainsDescription": "Yukarıdaki sınıflandırıcıları yeniden kullanan, sonuçlara göre dallanan eksiksiz akışlar.",
+    "usedInChainCount": "{count, plural, =0 {Henüz bir zincirde kullanılmıyor} other {# zincirde kullanılıyor}}",
+    "stepCount": "{count, plural, other {# adım}}",
+    "endpointCount": "{count, plural, other {# varış noktası}}",
+    "scenarioPathCount": "{count, plural, other {# örnek yol}}",
+    "categories": {
+      "support": "Müşteri desteği",
+      "refunds": "İadeler",
+      "commerce": "Siparişler ve iadeler",
+      "logistics": "Lojistik ve teslimat",
+      "moderation": "Moderasyon",
+      "agents": "Ajanlar",
+      "grounding": "Kaynağa dayanma",
+      "security": "Güvenlik sinyalleri",
+      "incidents": "BT ve olaylar",
+      "engineering": "Yazılım teslimi",
+      "documents": "Belgeler ve e-posta",
+      "research": "Geri bildirim ve araştırma",
+      "education": "Eğitim"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "Sabit bir listeden olasılık ve güvenle bir seçenek seçer",
+      "scoreDescription": "Durumu olasılık ve güvenle sıralı bir ölçeğe yerleştirir",
+      "noulDescription": "Evet/hayır ifadesinin doğru olma olasılığını döndürür"
+    },
+    "illustrative": "Açıklayıcı",
+    "illustrativeHint": "Öğretim amacıyla yazıldı. Kaydedilmiş bir model çıktısı değildir.",
+    "sourced": "Kaynaklı",
+    "backToCatalog": "Tüm sınıflandırıcılar",
+    "copyDefinition": "Tanımı kopyala",
+    "copyQuestion": "Soruyu kopyala",
+    "copyOutcomes": "Sonuçları kopyala",
+    "copyLink": "Bağlantıyı kopyala",
+    "copyRequest": "İsteği kopyala",
+    "caveats": "Akılda tutulması gereken sınırlar",
+    "problem": "Sorun",
+    "goal": "Amaç",
+    "inputState": "Girdi / durum",
+    "decisionQuestion": "Karar sorusu",
+    "questionKey": "Soru anahtarı",
+    "optionsHeading": {
+      "choice": "Seçenekler",
+      "score": "Ölçek seviyeleri",
+      "noul": "Neyin evet, neyin hayır sayıldığı"
+    },
+    "outcomes": "İzin verilen sonuçlar",
+    "outcomesDescription": "Kodunuzda yanıta ve güven değerine göre belirlenir. Eşikleri siz belirler ve test edersiniz.",
+    "scenarios": "Örnek senaryolar",
+    "scenariosNote": "Önceden tanımlanmış gösterimler. Hiçbir model çağrılmaz; gösterilen sonuç açıklayıcı bir değerlendirmedir.",
+    "exampleState": "Örnek durum",
+    "adaptedFrom": "{source} kaynağından uyarlandı",
+    "illustrativeOutcome": "Sonuç",
+    "why": "Neden",
+    "betterTogether": "Birlikte daha iyi",
+    "betterTogetherDescription": "Tamamlayıcı sınıflandırıcılar ve her birinin buraya kattıkları.",
+    "combinedIn": "Birlikte kullanıldığı yer",
+    "usedInChains": "Kullanıldığı zincirler",
+    "stepOf": "Adım {number} / {total}",
+    "notInChains": "Henüz bir zincirin parçası değil.",
+    "sources": "Kaynaklar",
+    "sourcesDescription": "Bu sınıflandırıcının dayandığı birincil belgeler. Bu sayfadaki senaryolar açıklayıcıdır, üretim kullanımından alınmamıştır.",
+    "chainSourcesDescription": "Bu zincirin dayandığı birincil belgeler.",
+    "referenceKinds": {
+      "documentation": "Belgeler",
+      "pattern": "Kalıp",
+      "cookbook": "Tarif",
+      "modelCard": "Model kartı",
+      "repository": "Depo"
+    },
+    "guidance": "İyi kullanmak için",
+    "requestDefinition": "İstek tanımı",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (kendi sunucunuzda)",
+    "requestSnippetNote": "İstek biçimi System One API başvurusundan alınmıştır; bir Kev sunucusu aynı gövdeyi kabul eder. Yer tutucu durumu kendi verilerinizle değiştirin. İstekler için kendi API anahtarınız veya sunucunuz gerekir.",
+    "decisionChain": "Karar zinciri",
+    "howItRuns": "Nasıl çalışır",
+    "scenarioPaths": "Örnek yollar",
+    "scenarioPathsNote": "Zincirde vurgulamak için önceden tanımlanmış bir yol seçin. Hiçbir model çağrılmaz; sonuçlar açıklayıcıdır.",
+    "allBranches": "Tüm dallar",
+    "stepLabel": "Adım {number}",
+    "endsAt": "Bittiği yer",
+    "steps": "Adımlar",
+    "entry": "Başlangıç",
+    "asks": "Sorar:",
+    "receives": "Alır",
+    "fromInput": "Girdi",
+    "fromStep": "Adım {number} çıktısı",
+    "branches": "Dallar",
+    "endpoints": "Varış noktaları",
+    "terminalKinds": {
+      "automated": "Otomatik",
+      "human": "İnsan incelemesi",
+      "stop": "Durdur",
+      "handoff": "Devir"
+    },
+    "continuesIn": "{chain} ile devam eder",
+    "aboutChain": "Bu zincir hakkında",
+    "goalAndInput": "Amaç ve girdi",
+    "endpointDetails": "Her varış noktasının anlamı",
+    "pathDetails": "Adım notları ve girdi",
+    "stepDetails": "Soru, girdiler ve notlar",
+    "form": {
+      "defaultReviewLabel": "İnceleme gerekli",
+      "defaultReviewWhen": "Güven düşük veya yanıt belirsiz.",
+      "defaultOptionWhen": "Yanıt \"{option}\".",
+      "updated": "Sınıflandırıcı güncellendi",
+      "created": "Sınıflandırıcı oluşturuldu",
+      "remove": "Kaldır",
+      "editTitle": "Sınıflandırıcıyı düzenle",
+      "createTitle": "Sınıflandırıcı oluştur",
+      "steps": "Adımlar",
+      "step": {
+        "basics": "Temeller",
+        "input": "Girdi",
+        "question": "Soru",
+        "outcomes": "Sonuçlar",
+        "scenarios": "Senaryolar",
+        "review": "Gözden geçir"
+      },
+      "stepHint": {
+        "basics": "Kararı adlandırın ve hangi sorunu çözdüğünü yazın.",
+        "input": "Uygulamanızın her istekte gönderdiği durumu tanımlayın.",
+        "question": "Durum hakkında tek bir soru sorun ve olası yanıtları listeleyin.",
+        "outcomes": "Yanıtları kodunuzun uyguladığı sonuçlara eşleyin. Belirsiz yanıtlar için bir sonuç ekleyin.",
+        "scenarios": "Açıklayıcı örnekler ekleyin. Sonuçlarını siz yazarsınız, model çıktısı değildir.",
+        "review": "Kaydetmeden önce sınıflandırıcıyı kontrol edin. Sunucu aynı kontrolleri yapar."
+      },
+      "name": "Ad",
+      "namePlaceholder": "örn. İade uygunluğu",
+      "summary": "Özet",
+      "summaryPlaceholder": "Sınıflandırıcının neye karar verdiğini anlatan bir iki cümle",
+      "category": "Kategori",
+      "problemPlaceholder": "Bu karar olmadan ne ters gider?",
+      "goalPlaceholder": "Karar neyi sağlamalı?",
+      "inputSummary": "Girdi özeti",
+      "inputSummaryPlaceholder": "örn. Sipariş geçmişiyle birlikte bir destek talebi",
+      "inputFields": "Girdi alanları",
+      "inputFieldsHint": "Durumdaki değerlerin snake_case adları",
+      "fieldName": "Alan adı",
+      "fieldDescription": "Alanın içeriği",
+      "addInputField": "Alan ekle",
+      "questionType": "Soru türü",
+      "questionTypeHint": {
+        "choice": "Listeden bir seçenek seçer",
+        "score": "Durumu sıralı bir ölçeğe yerleştirir",
+        "noul": "Evet/hayır ifadesinin doğru olma olasılığı"
+      },
+      "question": "Soru",
+      "questionPlaceholder": "örn. Bu talebi hangi ekip ele almalı?",
+      "optionsHint": {
+        "choice": "Seçenek anahtarları snake_case olmalı. Her seçeneğin aynı kimliğe sahip bir sonucu olmalı.",
+        "score": "Seviyeler 0'dan başlar, en düşük önce.",
+        "noul": "Neyin evet, neyin hayır sayıldığını açıklayın."
+      },
+      "optionKey": "Seçenek anahtarı",
+      "optionDescription": "Bu seçeneğin anlamı",
+      "addOption": "Seçenek ekle",
+      "addOutcomesForOptions": "Her seçenek için sonuç ekle",
+      "outcomesHint": "Kimlikler snake_case olmalı. Tonlar: devam, dikkat, inceleme veya dur.",
+      "outcomeId": "Sonuç kimliği",
+      "outcomeLabel": "Etiket",
+      "outcomeTone": "Ton",
+      "tones": {
+        "proceed": "Devam",
+        "caution": "Dikkat",
+        "review": "İnceleme",
+        "stop": "Dur"
+      },
+      "addOutcome": "Sonuç ekle",
+      "onePerLine": "Her satıra bir tane",
+      "guidanceHint": "Yanıtı kullanmak için pratik öneriler",
+      "caveatsHint": "Okuyucuların kaçırmaması gereken sınırlar",
+      "scenarioTitle": "Senaryo başlığı",
+      "scenarioOutcome": "Sonuç",
+      "scenarioStatePlaceholder": "Metin veya {\"message\": \"...\"} gibi bir JSON nesnesi",
+      "scenarioState": "Durum",
+      "scenarioRationale": "Neden bu sonuç",
+      "addScenario": "Senaryo ekle",
+      "tags": "Anahtar kelimeler",
+      "tagsPlaceholder": "Virgülle ayrılmış, örn. iadeler, ödemeler",
+      "fixBeforeSaving": "Kaydetmeden önce bu sorunları düzeltin:",
+      "readyToSave": "Her şey yolunda. Kullanıcıların kopyalayacağı tanım bu:",
+      "back": "Geri",
+      "next": "İleri",
+      "save": "Değişiklikleri kaydet",
+      "create": "Sınıflandırıcı oluştur"
+    },
+    "create": "Yeni sınıflandırıcı",
+    "edit": "Düzenle",
+    "community": "Topluluk",
+    "private": "Gizli",
+    "unlisted": "Listelenmemiş",
+    "copyJson": "JSON kopyala",
+    "suggestedDescription": "Aynı kategori: bununla birleştirebileceğiniz sınıflandırıcılar.",
+    "noSuggestions": "Henüz ilgili sınıflandırıcı yok.",
+    "emptyCatalog": "Henüz sınıflandırıcı yok. İlkini oluşturun."
   },
   "bots": {
     "description": "Talimatları, rutinleri ve becerileriyle hazır yapay zekâ ajan botları. OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent veya Grok Bot'a kurun.",
@@ -1649,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "İnteraktif Versiyon Mevcut",
       "title": "Daha Detaylı ve İnteraktif Bir Deneyim mi İstiyorsunuz?",
-      "description": "30 bölüm, uygulamalı alıştırmalar ve gerçek dünya örnekleri içeren kapsamlı interaktif rehberimizle AI prompt yazımında ustalaşın.",
+      "description": "31 bölüm, uygulamalı alıştırmalar ve gerçek dünya örnekleri içeren kapsamlı interaktif rehberimizle AI prompt yazımında ustalaşın.",
       "cta": "İnteraktif Kitabı Oku"
     },
     "generalTips": {
@@ -2119,7 +2353,7 @@
     "donate": "Projeyi destekle",
     "subtitle": "Net ve Etkili Promptlar Hazırlamak için İnteraktif Bir Rehber",
     "metaTitle": "Prompt Mühendisliği Rehberi: İnteraktif Prompt Yazma Kitabı",
-    "metaDescription": "Bu ücretsiz, interaktif rehber ile AI prompt mühendisliğinde ustalaşın. ChatGPT promptları, düşünce zinciri muhakemesi, az örnekli öğrenme ve gelişmiş teknikleri öğrenin. Gerçek örneklerle 30+ bölüm.",
+    "metaDescription": "Bu ücretsiz, interaktif rehber ile AI prompt mühendisliğinde ustalaşın. ChatGPT promptları, düşünce zinciri muhakemesi, az örnekli öğrenme ve gelişmiş teknikleri öğrenin. Gerçek örneklerle 31+ bölüm.",
     "interactiveGuideBy": "İnteraktif Rehber - Yazar:",
     "authorIntro": "Merhaba, ben <author>Fatih Kadir Akın</author>. GitHub'daki popüler <repoLink>Awesome ChatGPT Prompts</repoLink> deposunun ve <siteName>prompts.chat</siteName>'in küratörüyüm.",
     "bookDescription": "Bu kapsamlı ve interaktif rehberde, ilgi çekici ve etkili sohbetler sağlayan çarpıcı AI promptları oluşturmak için uzman stratejilerini keşfedeceksiniz. AI modellerinin nasıl çalıştığını anlamaktan prompt zincirleme ve ajantik sistemler gibi gelişmiş tekniklerde ustalaşmaya kadar, bu kitap AI etkileşimlerinizi bir üst seviyeye taşımak için ihtiyacınız olan araçları sağlar.",
@@ -2141,7 +2375,7 @@
       "part4": "Bölüm 4: En İyi Uygulamalar",
       "part5": "Bölüm 5: Kullanım Senaryoları",
       "part6": "Bölüm 6: Sonuç",
-      "chapters": "30 İnteraktif Bölüm"
+      "chapters": "31 İnteraktif Bölüm"
     },
     "startReading": "Okumaya Başla",
     "skipToChapter1": "1. Bölüme Atla",
@@ -2213,7 +2447,8 @@
       "24-future-of-prompting": "Promptingin Geleceği",
       "27-tools-mcp-connectors": "Araçlar, MCP ve Bağlayıcılar",
       "26-the-harnesses": "Harness’lar",
-      "28-persistent-bots": "Sürekli Çalışan Botlar: Çalışmaya Devam Eden Ajanlar"
+      "28-persistent-bots": "Sürekli Çalışan Botlar: Çalışmaya Devam Eden Ajanlar",
+      "28a-software-development-with-ai": "AI ile Yazılım Geliştirme"
     },
     "chapterDescriptions": {
       "00a-preface": "Yazardan kişisel bir not",
@@ -2248,7 +2483,8 @@
       "24-future-of-prompting": "Ortaya çıkan trendler ve ileriye bakış",
       "27-tools-mcp-connectors": "Araçlar, MCP ve bağlayıcılar AI’a verilere erişme ve işlem yapma olanağını nasıl sağlar",
       "26-the-harnesses": "Harness’lar modelleri, promptları, yetenekleri ve araçları nasıl bir araya getirir",
-      "28-persistent-bots": "Kalıcı botlar çalışmaya devam etmek için hafızayı, rutinleri ve onayları nasıl kullanır"
+      "28-persistent-bots": "Kalıcı botlar çalışmaya devam etmek için hafızayı, rutinleri ve onayları nasıl kullanır",
+      "28a-software-development-with-ai": "Tab ile tamamlamadan özerk ajanlara: vibe coding, ajan tabanlı mühendislik, çaba ve inceleme"
     },
     "interactive": {
       "tryIt": "Kendiniz Deneyin",
@@ -2702,6 +2938,14 @@
       "description": "Her adımın bir sonrakini beslediği çok adımlı AI iş akışları ve prompt zincirleri. ChatGPT, Claude, görsel ve video için denenmiş akışları yeniden kullanın.",
       "heading": "Prompt İş Akışları"
     },
+    "classifiers": {
+      "title": "Yapay Zekâ Karar Modelleri için Karar Sınıflandırıcıları ve Zincirleri",
+      "description": "TypeSafe'in Jev'i ve açık ağırlıklı Kev gibi modeller için yeniden kullanılabilir karar sınıflandırıcılarından oluşan bir katalog: destek yönlendirme, iadeler, moderasyon, ajan araç yönlendirme, kaynağa dayanma ve prompt enjeksiyonu sinyalleri ile bunları birleştiren zincirler.",
+      "heading": "Sınıflandırıcılar",
+      "notFound": "Sınıflandırıcı bulunamadı",
+      "detailTitle": "{name} sınıflandırıcısı",
+      "chainTitle": "{name} karar zinciri"
+    },
     "bots": {
       "title": "OpenClaw, Hermes ve Grok için Hazır Yapay Zekâ Ajan Botları",
       "description": "Talimatları, zamanlanmış rutinleri ve becerileri olan hazır yapay zekâ ajan botlarına göz atın ve onları tek tıkla OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent veya Grok Bot'a kurun.",
@@ -2791,6 +3035,87 @@
         "privateByDefault": "Varsayılan olarak gizli",
         "sameLink": "Güncellemeler için aynı bağlantı",
         "versionHistory": "Sürüm geçmişi"
+      }
+    },
+    "soundboost": {
+      "label": "Yapay Zeka Müzik Videosu Oluşturucu",
+      "description": "Şarkınızı yükleyin, ona özel bir müzik videosu alın.",
+      "cta": "Ücretsiz storyboard deneyin",
+      "features": {
+        "beat": "Ritme göre kurgu",
+        "lipSync": "Dudak senkronu",
+        "fullLength": "Tam uzunluk"
+      }
+    },
+    "ironbee": {
+      "cta": "IronBee'yi deneyin",
+      "verification": {
+        "label": "Bir prompts.chat pull request'inde test edildi",
+        "description": "IronBee her pull request'i gerçek bir tarayıcıda test eder ve kodunu inceler; hatalar birleştirmeden önce yakalanır.",
+        "videoLabel": "IronBee bir prompts.chat pull request'inde hata yakalıyor",
+        "features": {
+          "realBrowser": "Gerçek tarayıcı",
+          "codeReview": "Kod incelemesi",
+          "everyPullRequest": "Her pull request"
+        }
+      },
+      "codeReview": {
+        "label": "Bir prompts.chat pull request'ini inceledi",
+        "description": "IronBee her pull request'i satır satır inceler, hatanın ne zaman ortaya çıkacağını söyler ve düzeltmeyi önerir.",
+        "videoLabel": "IronBee GitHub'da bir prompts.chat pull request'ini inceliyor",
+        "features": {
+          "lineByLine": "Satır satır",
+          "whenItBreaks": "Ne zaman bozulur",
+          "suggestedFix": "Önerilen düzeltme"
+        }
+      },
+      "overview": {
+        "label": "IronBee kodunuz için ne yapar",
+        "description": "IronBee pull request'lerinizi inceler ve test eder, kodunuzun wiki'sini tutar ve güvenlik açıklarını tarar.",
+        "videoLabel": "IronBee'nin dört ürünü",
+        "products": {
+          "codeReview": "Kod incelemesi",
+          "verification": "Doğrulama",
+          "codeWiki": "Kod wiki'si",
+          "codeSecurity": "Kod güvenliği"
+        },
+        "slides": {
+          "severity": {
+            "high": "Yüksek",
+            "correctness": "doğruluk",
+            "security": "güvenlik"
+          },
+          "review": {
+            "title": "Mod “edit” iken hatırlanan kategori efektini atla, böylece düzenlemede prompt kendi kategorisini korusun."
+          },
+          "verification": {
+            "preview": "#{number} numaralı pull request'in önizlemesi",
+            "category": "Kategori",
+            "coding": "Kodlama",
+            "steps": {
+              "create": "Kodlama'da bir prompt oluştur",
+              "move": "Yazı'ya taşı",
+              "stillOnCoding": "Düzenleme formu hâlâ Kodlama'da"
+            }
+          },
+          "wiki": {
+            "pages": "sayfa, prompts.chat için,",
+            "writtenFrom": "<mono>{commit}</mono> commit'inden yazıldı",
+            "architecture": "Mimari",
+            "areas": "kodun {count} alanı",
+            "files": "{count} dosya",
+            "areaNames": {
+              "pagesAndRoutes": "Sayfalar ve API rotaları",
+              "promptComponents": "Prompt ve arayüz bileşenleri",
+              "bots": "Botlar"
+            }
+          },
+          "security": {
+            "collaborator": "Katkıcı",
+            "workflow": "Workflow",
+            "headCode": "PR'ın head kodu"
+          }
+        }
       }
     }
   }

@@ -44,6 +44,7 @@
     "skills": "스킬",
     "taste": "Taste",
     "workflows": "워크플로우",
+    "classifiers": "분류기",
     "categories": "카테고리",
     "tags": "태그",
     "settings": "설정",
@@ -62,7 +63,8 @@
       "prompt": "프롬프트",
       "skill": "스킬",
       "bot": "봇",
-      "team": "팀"
+      "team": "팀",
+      "classifier": "분류기"
     }
   },
   "brand": {
@@ -497,6 +499,25 @@
       "added": "추가됨",
       "removed": "제거됨",
       "changed": "변경됨"
+    },
+    "proposeClassifierTitle": "이 분류기 변경 제안",
+    "proposeClassifierIntro": "이 분류기의 개선 사항을 제안하세요. 소유자가 제안을 검토하고 승인하거나 거절할 수 있습니다.",
+    "backToClassifier": "분류기로 돌아가기",
+    "classifierFields": {
+      "title": "이름",
+      "summary": "요약",
+      "category": "카테고리",
+      "problem": "문제",
+      "goal": "목표",
+      "input": "입력",
+      "question": "질문",
+      "options": "옵션",
+      "outcomes": "결과",
+      "scenarios": "시나리오",
+      "guidance": "가이드",
+      "caveats": "주의 사항",
+      "tags": "키워드",
+      "references": "출처"
     }
   },
   "categories": {
@@ -1007,6 +1028,219 @@
     "noWorkflows": "아직 워크플로우가 없습니다",
     "noWorkflowsDescription": "워크플로우는 다른 프롬프트에 순차적으로 연결되는 프롬프트입니다. 프롬프트를 만들고 연결을 추가하여 워크플로우를 구축하세요.",
     "browsePrompts": "프롬프트 둘러보기"
+  },
+  "classifiers": {
+    "intro": "TypeSafe의 Jev와 오픈 웨이트 Kev 같은 의사결정 모델을 위한 재사용 가능한 판단 분류기입니다. 각 분류기는 상태에 대해 범위가 정해진 질문 하나를 던지고, 코드는 그 답에 따라 동작합니다. 체인은 결과에 따라 분기하며 분류기들이 어떻게 결합되는지 보여 줍니다.",
+    "disclaimerTitle": "학습용 카탈로그입니다.",
+    "disclaimer": "여기서는 어떤 모델도 호출하지 않습니다. 예시 결과는 설명을 위해 작성한 예시 판단이며, 모델 출력이나 점수, 정확도 주장이 아닙니다. 출처가 있는 문서는 따로 표시합니다.",
+    "searchPlaceholder": "분류기와 체인 검색...",
+    "filterByCategory": "카테고리로 필터",
+    "allCategories": "전체",
+    "noResults": "검색과 일치하는 분류기나 체인이 없습니다.",
+    "clearFilters": "필터 지우기",
+    "classifiersHeading": "분류기",
+    "classifierCount": "{count, plural, other {분류기 #개}}",
+    "chainsHeading": "판단 체인",
+    "chainCount": "{count, plural, other {체인 #개}}",
+    "chainsDescription": "위의 분류기를 재사용하고 결과에 따라 분기하는 전체 흐름입니다.",
+    "usedInChainCount": "{count, plural, =0 {아직 체인에서 사용되지 않음} other {체인 #개에서 사용}}",
+    "stepCount": "{count, plural, other {#단계}}",
+    "endpointCount": "{count, plural, other {종착점 #개}}",
+    "scenarioPathCount": "{count, plural, other {예시 경로 #개}}",
+    "categories": {
+      "support": "고객 지원",
+      "refunds": "환불",
+      "commerce": "주문 및 반품",
+      "logistics": "물류 및 배송",
+      "moderation": "콘텐츠 검토",
+      "agents": "에이전트",
+      "grounding": "근거 확인",
+      "security": "보안 신호",
+      "incidents": "IT 및 장애",
+      "engineering": "소프트웨어 개발",
+      "documents": "문서 및 이메일",
+      "research": "피드백 및 리서치",
+      "education": "교육"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "고정된 목록에서 하나를 고르고 확률과 신뢰도를 반환합니다",
+      "scoreDescription": "상태를 순서가 있는 척도에 배치하고 확률과 신뢰도를 반환합니다",
+      "noulDescription": "예/아니요 진술이 참일 확률을 반환합니다"
+    },
+    "illustrative": "예시",
+    "illustrativeHint": "설명을 위해 작성했습니다. 기록된 모델 출력이 아닙니다.",
+    "sourced": "출처 있음",
+    "backToCatalog": "모든 분류기",
+    "copyDefinition": "정의 복사",
+    "copyQuestion": "질문 복사",
+    "copyOutcomes": "결과 복사",
+    "copyLink": "링크 복사",
+    "copyRequest": "요청 복사",
+    "caveats": "유의해야 할 한계",
+    "problem": "문제",
+    "goal": "목표",
+    "inputState": "입력 / 상태",
+    "decisionQuestion": "판단 질문",
+    "questionKey": "질문 키",
+    "optionsHeading": {
+      "choice": "선택지",
+      "score": "척도 단계",
+      "noul": "예와 아니요의 기준"
+    },
+    "outcomes": "허용되는 결과",
+    "outcomesDescription": "답과 그 신뢰도에 따라 코드에서 결정합니다. 임계값은 직접 정하고 검증하세요.",
+    "scenarios": "예시 시나리오",
+    "scenariosNote": "미리 정의된 데모입니다. 모델을 호출하지 않으며, 표시된 결과는 예시 판단입니다.",
+    "exampleState": "예시 상태",
+    "adaptedFrom": "{source}에서 각색",
+    "illustrativeOutcome": "결과",
+    "why": "이유",
+    "betterTogether": "함께 쓰면 좋은 분류기",
+    "betterTogetherDescription": "서로 보완하는 분류기와 각각이 여기에 더하는 역할입니다.",
+    "combinedIn": "함께 쓰이는 곳",
+    "usedInChains": "사용하는 체인",
+    "stepOf": "{total}단계 중 {number}단계",
+    "notInChains": "아직 어떤 체인에도 포함되지 않았습니다.",
+    "sources": "출처",
+    "sourcesDescription": "이 분류기의 근거가 되는 1차 문서입니다. 이 페이지의 시나리오는 예시이며 실제 운영에서 가져온 것이 아닙니다.",
+    "chainSourcesDescription": "이 체인의 근거가 되는 1차 문서입니다.",
+    "referenceKinds": {
+      "documentation": "문서",
+      "pattern": "패턴",
+      "cookbook": "쿡북",
+      "modelCard": "모델 카드",
+      "repository": "저장소"
+    },
+    "guidance": "잘 사용하려면",
+    "requestDefinition": "요청 정의",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (자체 호스팅)",
+    "requestSnippetNote": "요청 형식은 System One API 레퍼런스를 따르며, Kev 서버도 같은 본문을 받습니다. 자리표시자 상태를 자신의 데이터로 바꾸세요. 요청에는 자신의 API 키나 서버가 필요합니다.",
+    "decisionChain": "판단 체인",
+    "howItRuns": "동작 방식",
+    "scenarioPaths": "예시 경로",
+    "scenarioPathsNote": "미리 정의된 경로를 선택하면 체인에서 강조됩니다. 모델을 호출하지 않으며, 결과는 예시입니다.",
+    "allBranches": "모든 분기",
+    "stepLabel": "{number}단계",
+    "endsAt": "종착점",
+    "steps": "단계",
+    "entry": "시작",
+    "asks": "질문:",
+    "receives": "받는 값",
+    "fromInput": "입력",
+    "fromStep": "{number}단계에서",
+    "branches": "분기",
+    "endpoints": "종착점",
+    "terminalKinds": {
+      "automated": "자동 처리",
+      "human": "사람 검토",
+      "stop": "중단",
+      "handoff": "인계"
+    },
+    "continuesIn": "{chain}(으)로 이어짐",
+    "aboutChain": "이 체인 정보",
+    "goalAndInput": "목표와 입력",
+    "endpointDetails": "각 종착점의 의미",
+    "pathDetails": "단계 메모와 입력",
+    "stepDetails": "질문, 입력, 메모",
+    "form": {
+      "defaultReviewLabel": "검토 필요",
+      "defaultReviewWhen": "신뢰도가 낮거나 답이 불분명합니다.",
+      "defaultOptionWhen": "답은 \"{option}\"입니다.",
+      "updated": "분류기가 업데이트되었습니다",
+      "created": "분류기가 생성되었습니다",
+      "remove": "삭제",
+      "editTitle": "분류기 편집",
+      "createTitle": "분류기 만들기",
+      "steps": "단계",
+      "step": {
+        "basics": "기본",
+        "input": "입력",
+        "question": "질문",
+        "outcomes": "결과",
+        "scenarios": "시나리오",
+        "review": "검토"
+      },
+      "stepHint": {
+        "basics": "결정에 이름을 붙이고 어떤 문제를 해결하는지 적어 주세요.",
+        "input": "애플리케이션이 요청마다 보내는 상태를 설명하세요.",
+        "question": "상태에 대해 질문 하나를 하고 가능한 답을 나열하세요.",
+        "outcomes": "답을 코드가 처리할 결과에 연결하세요. 불확실한 답을 위한 결과도 하나 넣으세요.",
+        "scenarios": "예시를 추가하세요. 결과는 직접 작성하는 것이며 모델 출력이 아닙니다.",
+        "review": "저장하기 전에 분류기를 확인하세요. 서버도 같은 검사를 합니다."
+      },
+      "name": "이름",
+      "namePlaceholder": "예: 환불 가능 여부",
+      "summary": "요약",
+      "summaryPlaceholder": "분류기가 무엇을 결정하는지 한두 문장으로",
+      "category": "카테고리",
+      "problemPlaceholder": "이 결정이 없으면 무엇이 잘못되나요?",
+      "goalPlaceholder": "이 결정으로 무엇을 이뤄야 하나요?",
+      "inputSummary": "입력 요약",
+      "inputSummaryPlaceholder": "예: 주문 내역이 포함된 지원 티켓",
+      "inputFields": "입력 필드",
+      "inputFieldsHint": "상태 값의 snake_case 이름",
+      "fieldName": "필드 이름",
+      "fieldDescription": "필드 내용",
+      "addInputField": "필드 추가",
+      "questionType": "질문 유형",
+      "questionTypeHint": {
+        "choice": "목록에서 하나를 고릅니다",
+        "score": "상태를 순서가 있는 척도에 놓습니다",
+        "noul": "예/아니오 문장이 참일 확률"
+      },
+      "question": "질문",
+      "questionPlaceholder": "예: 이 티켓은 어느 팀이 처리해야 하나요?",
+      "optionsHint": {
+        "choice": "옵션 키는 snake_case여야 합니다. 각 옵션에는 같은 id의 결과가 필요합니다.",
+        "score": "단계는 0부터 낮은 순으로 번호를 매깁니다.",
+        "noul": "무엇이 예이고 무엇이 아니오인지 설명하세요."
+      },
+      "optionKey": "옵션 키",
+      "optionDescription": "옵션 의미",
+      "addOption": "옵션 추가",
+      "addOutcomesForOptions": "옵션마다 결과 추가",
+      "outcomesHint": "id는 snake_case입니다. 톤: 진행, 주의, 검토, 중지.",
+      "outcomeId": "결과 id",
+      "outcomeLabel": "라벨",
+      "outcomeTone": "톤",
+      "tones": {
+        "proceed": "진행",
+        "caution": "주의",
+        "review": "검토",
+        "stop": "중지"
+      },
+      "addOutcome": "결과 추가",
+      "onePerLine": "한 줄에 하나씩",
+      "guidanceHint": "답을 활용하는 실용적인 조언",
+      "caveatsHint": "놓치면 안 되는 한계",
+      "scenarioTitle": "시나리오 제목",
+      "scenarioOutcome": "결과",
+      "scenarioStatePlaceholder": "텍스트 또는 {\"message\": \"...\"} 같은 JSON 객체",
+      "scenarioState": "상태",
+      "scenarioRationale": "이 결과인 이유",
+      "addScenario": "시나리오 추가",
+      "tags": "키워드",
+      "tagsPlaceholder": "쉼표로 구분, 예: 환불, 결제",
+      "fixBeforeSaving": "저장하기 전에 다음 문제를 고치세요:",
+      "readyToSave": "모두 좋습니다. 사람들이 복사할 정의입니다:",
+      "back": "이전",
+      "next": "다음",
+      "save": "변경 사항 저장",
+      "create": "분류기 만들기"
+    },
+    "create": "새 분류기",
+    "edit": "편집",
+    "community": "커뮤니티",
+    "private": "비공개",
+    "unlisted": "목록에서 숨김",
+    "copyJson": "JSON 복사",
+    "suggestedDescription": "같은 카테고리: 이 분류기와 함께 쓸 수 있는 분류기입니다.",
+    "noSuggestions": "아직 관련 분류기가 없습니다.",
+    "emptyCatalog": "아직 분류기가 없습니다. 첫 번째를 만들어 보세요."
   },
   "bots": {
     "description": "지침, 루틴, 스킬을 갖춘 바로 쓸 수 있는 AI 에이전트 봇입니다. OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent 또는 Grok Bot에 설치하세요.",
@@ -1649,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "인터랙티브 버전 제공",
       "title": "더 상세하고 인터랙티브한 경험을 원하시나요?",
-      "description": "30개 챕터, 실습 연습, 실제 예제가 포함된 종합 인터랙티브 가이드로 AI 프롬프트를 마스터하세요.",
+      "description": "31개 챕터, 실습 연습, 실제 예제가 포함된 종합 인터랙티브 가이드로 AI 프롬프트를 마스터하세요.",
       "cta": "인터랙티브 북 읽기"
     },
     "generalTips": {
@@ -2119,7 +2353,7 @@
     "donate": "프로젝트 후원하기",
     "subtitle": "명확하고 효과적인 프롬프트를 만들기 위한 인터랙티브 가이드",
     "metaTitle": "프롬프트 엔지니어링 가이드: 인터랙티브 프롬프팅 북",
-    "metaDescription": "이 무료 인터랙티브 가이드로 AI 프롬프트 엔지니어링을 마스터하세요. ChatGPT 프롬프트, 사고의 사슬 추론, Few-Shot 학습 및 고급 기술을 배우세요. 실제 예제가 포함된 30개 이상의 챕터.",
+    "metaDescription": "이 무료 인터랙티브 가이드로 AI 프롬프트 엔지니어링을 마스터하세요. ChatGPT 프롬프트, 사고의 사슬 추론, Few-Shot 학습 및 고급 기술을 배우세요. 실제 예제가 포함된 31개 이상의 챕터.",
     "interactiveGuideBy": "인터랙티브 가이드 by",
     "authorIntro": "안녕하세요, 저는 <author>Fatih Kadir Akın</author>입니다. GitHub의 인기 <repoLink>Awesome ChatGPT Prompts</repoLink> 저장소와 <siteName>prompts.chat</siteName>의 큐레이터입니다.",
     "bookDescription": "이 포괄적인 인터랙티브 가이드에서 매력적이고 효과적인 대화를 생성하는 설득력 있는 AI 프롬프트를 만들기 위한 전문 전략을 발견할 수 있습니다. AI 모델의 작동 방식 이해부터 프롬프트 체이닝 및 에이전트 시스템과 같은 고급 기술 습득까지, 이 책은 AI 상호작용을 다음 단계로 끌어올리는 데 필요한 도구를 제공합니다.",
@@ -2141,7 +2375,7 @@
       "part4": "파트 4: 모범 사례",
       "part5": "파트 5: 사용 사례",
       "part6": "파트 6: 결론",
-      "chapters": "30개 인터랙티브 챕터"
+      "chapters": "31개 인터랙티브 챕터"
     },
     "startReading": "읽기 시작",
     "skipToChapter1": "1장으로 이동",
@@ -2213,7 +2447,8 @@
       "24-future-of-prompting": "프롬프팅의 미래",
       "27-tools-mcp-connectors": "도구, MCP, 커넥터",
       "26-the-harnesses": "하네스",
-      "28-persistent-bots": "상시 가동 봇: 계속 일하는 에이전트"
+      "28-persistent-bots": "상시 가동 봇: 계속 일하는 에이전트",
+      "28a-software-development-with-ai": "AI와 함께하는 소프트웨어 개발"
     },
     "chapterDescriptions": {
       "00a-preface": "저자의 개인적인 메모",
@@ -2248,7 +2483,8 @@
       "24-future-of-prompting": "떠오르는 트렌드와 미래 전망",
       "27-tools-mcp-connectors": "도구, MCP, 커넥터가 AI의 데이터 접근과 작업 실행을 가능하게 하는 방식",
       "26-the-harnesses": "하네스가 모델, 프롬프트, 스킬, 도구를 연결하는 방식",
-      "28-persistent-bots": "지속형 봇이 메모리, 루틴, 승인을 사용해 계속 일하는 방법"
+      "28-persistent-bots": "지속형 봇이 메모리, 루틴, 승인을 사용해 계속 일하는 방법",
+      "28a-software-development-with-ai": "탭 자동 완성에서 자율 에이전트까지: 바이브 코딩, 에이전틱 엔지니어링, 추론 강도, 리뷰"
     },
     "interactive": {
       "tryIt": "직접 해보기",
@@ -2691,6 +2927,14 @@
       "description": "각 단계의 결과가 다음 단계로 이어지는 다단계 AI 프롬프트 워크플로우와 프롬프트 체인을 살펴보세요. ChatGPT, Claude, 이미지·영상 생성에 검증된 흐름을 재사용할 수 있습니다.",
       "heading": "프롬프트 워크플로우"
     },
+    "classifiers": {
+      "title": "AI 의사결정 모델을 위한 판단 분류기와 판단 체인",
+      "description": "TypeSafe의 Jev와 오픈 웨이트 Kev 같은 모델을 위한 재사용 가능한 판단 분류기 카탈로그입니다. 고객 지원 라우팅, 환불, 콘텐츠 검토, 에이전트 도구 라우팅, 근거 확인, 프롬프트 인젝션 신호와 이를 결합한 체인을 다룹니다.",
+      "heading": "분류기",
+      "notFound": "분류기를 찾을 수 없습니다",
+      "detailTitle": "{name} 분류기",
+      "chainTitle": "{name} 판단 체인"
+    },
     "bots": {
       "title": "OpenClaw, Hermes, Grok용 바로 쓰는 AI 에이전트 봇",
       "description": "지침, 예약 루틴, 스킬을 갖춘 바로 쓸 수 있는 AI 에이전트 봇을 둘러보고 클릭 한 번으로 OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent 또는 Grok Bot에 설치하세요.",
@@ -2780,6 +3024,87 @@
         "privateByDefault": "기본 비공개",
         "sameLink": "업데이트해도 같은 링크",
         "versionHistory": "버전 기록"
+      }
+    },
+    "soundboost": {
+      "label": "AI 뮤직비디오 생성기",
+      "description": "노래를 업로드하면 그 곡을 위한 뮤직비디오가 만들어집니다.",
+      "cta": "무료 스토리보드 체험",
+      "features": {
+        "beat": "비트에 맞춘 컷",
+        "lipSync": "립싱크",
+        "fullLength": "풀 길이"
+      }
+    },
+    "ironbee": {
+      "cta": "IronBee 사용해 보기",
+      "verification": {
+        "label": "prompts.chat 풀 리퀘스트에서 테스트됨",
+        "description": "IronBee는 모든 풀 리퀘스트를 실제 브라우저에서 테스트하고 코드를 리뷰해, 병합 전에 버그를 잡아냅니다.",
+        "videoLabel": "IronBee가 prompts.chat 풀 리퀘스트에서 버그를 찾아내는 모습",
+        "features": {
+          "realBrowser": "실제 브라우저",
+          "codeReview": "코드 리뷰",
+          "everyPullRequest": "모든 풀 리퀘스트"
+        }
+      },
+      "codeReview": {
+        "label": "prompts.chat 풀 리퀘스트를 리뷰함",
+        "description": "IronBee는 모든 풀 리퀘스트를 한 줄씩 리뷰하고, 버그가 언제 드러나는지 알려 주며 수정안을 제안합니다.",
+        "videoLabel": "IronBee가 GitHub에서 prompts.chat 풀 리퀘스트를 리뷰하는 모습",
+        "features": {
+          "lineByLine": "한 줄씩",
+          "whenItBreaks": "언제 깨지는지",
+          "suggestedFix": "수정 제안"
+        }
+      },
+      "overview": {
+        "label": "IronBee가 코드에 해 주는 일",
+        "description": "IronBee는 풀 리퀘스트를 리뷰하고 테스트하며, 코드 위키를 유지하고, 보안 문제를 스캔합니다.",
+        "videoLabel": "IronBee의 네 가지 제품",
+        "products": {
+          "codeReview": "코드 리뷰",
+          "verification": "검증",
+          "codeWiki": "코드 위키",
+          "codeSecurity": "코드 보안"
+        },
+        "slides": {
+          "severity": {
+            "high": "높음",
+            "correctness": "정확성",
+            "security": "보안"
+          },
+          "review": {
+            "title": "모드가 “edit”일 때는 기억된 카테고리 effect를 건너뛰어, 편집할 때 프롬프트 자체의 카테고리를 유지합니다."
+          },
+          "verification": {
+            "preview": "풀 리퀘스트 #{number} 미리보기",
+            "category": "카테고리",
+            "coding": "코딩",
+            "steps": {
+              "create": "코딩에서 프롬프트 만들기",
+              "move": "글쓰기로 옮기기",
+              "stillOnCoding": "편집 양식은 여전히 코딩"
+            }
+          },
+          "wiki": {
+            "pages": "페이지 (prompts.chat),",
+            "writtenFrom": "<mono>{commit}</mono> 기준으로 작성",
+            "architecture": "아키텍처",
+            "areas": "코드의 {count}개 영역",
+            "files": "파일 {count}개",
+            "areaNames": {
+              "pagesAndRoutes": "페이지와 API 라우트",
+              "promptComponents": "프롬프트와 UI 컴포넌트",
+              "bots": "봇"
+            }
+          },
+          "security": {
+            "collaborator": "협업자",
+            "workflow": "워크플로",
+            "headCode": "PR head 코드"
+          }
+        }
       }
     }
   }

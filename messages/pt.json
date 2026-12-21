@@ -44,6 +44,7 @@
     "skills": "Habilidades",
     "taste": "Taste",
     "workflows": "Fluxos de trabalho",
+    "classifiers": "Classificadores",
     "categories": "Categorias",
     "tags": "Tags",
     "settings": "Configurações",
@@ -62,7 +63,8 @@
       "prompt": "Prompt",
       "skill": "Habilidade",
       "bot": "Bot",
-      "team": "Equipe"
+      "team": "Equipe",
+      "classifier": "Classificador"
     }
   },
   "brand": {
@@ -497,6 +499,25 @@
       "added": "Adicionado",
       "removed": "Removido",
       "changed": "Alterado"
+    },
+    "proposeClassifierTitle": "Propor alterações a este classificador",
+    "proposeClassifierIntro": "Sugira melhorias para este classificador. O dono analisa sua proposta e pode aprová-la ou rejeitá-la.",
+    "backToClassifier": "Voltar ao classificador",
+    "classifierFields": {
+      "title": "Nome",
+      "summary": "Resumo",
+      "category": "Categoria",
+      "problem": "Problema",
+      "goal": "Objetivo",
+      "input": "Entrada",
+      "question": "Pergunta",
+      "options": "Opções",
+      "outcomes": "Resultados",
+      "scenarios": "Cenários",
+      "guidance": "Orientações",
+      "caveats": "Ressalvas",
+      "tags": "Palavras-chave",
+      "references": "Fontes"
     }
   },
   "categories": {
@@ -1007,6 +1028,219 @@
     "noWorkflows": "Ainda não há fluxos de trabalho",
     "noWorkflowsDescription": "Fluxos de trabalho são prompts que se conectam a outros prompts em sequência. Crie um prompt e adicione conexões para construir um fluxo de trabalho.",
     "browsePrompts": "Explorar Prompts"
+  },
+  "classifiers": {
+    "intro": "Classificadores de decisão reutilizáveis para modelos de decisão como o Jev da TypeSafe e o modelo aberto Kev. Cada classificador faz uma pergunta restrita sobre um estado e o seu código age com base na resposta. As cadeias mostram como eles se combinam, com ramificações definidas pelos resultados.",
+    "disclaimerTitle": "Catálogo educativo.",
+    "disclaimer": "Nada aqui chama um modelo. Os resultados de exemplo são julgamentos ilustrativos escritos para ensino, não saídas de modelos, pontuações nem afirmações de precisão. A documentação com fonte é identificada separadamente.",
+    "searchPlaceholder": "Pesquisar classificadores e cadeias...",
+    "filterByCategory": "Filtrar por categoria",
+    "allCategories": "Todas",
+    "noResults": "Nenhum classificador ou cadeia corresponde à sua pesquisa.",
+    "clearFilters": "Limpar filtros",
+    "classifiersHeading": "Classificadores",
+    "classifierCount": "{count, plural, one {# classificador} other {# classificadores}}",
+    "chainsHeading": "Cadeias de decisão",
+    "chainCount": "{count, plural, one {# cadeia} other {# cadeias}}",
+    "chainsDescription": "Fluxos completos que reutilizam os classificadores acima, com ramificações definidas pelos resultados.",
+    "usedInChainCount": "{count, plural, =0 {Ainda não usado em cadeias} one {Usado em # cadeia} other {Usado em # cadeias}}",
+    "stepCount": "{count, plural, one {# etapa} other {# etapas}}",
+    "endpointCount": "{count, plural, one {# destino} other {# destinos}}",
+    "scenarioPathCount": "{count, plural, one {# percurso de exemplo} other {# percursos de exemplo}}",
+    "categories": {
+      "support": "Suporte ao cliente",
+      "refunds": "Reembolsos",
+      "commerce": "Pedidos e devoluções",
+      "logistics": "Logística e entregas",
+      "moderation": "Moderação",
+      "agents": "Agentes",
+      "grounding": "Fundamentação",
+      "security": "Sinais de segurança",
+      "incidents": "TI e incidentes",
+      "engineering": "Entrega de software",
+      "documents": "Documentos e e-mail",
+      "research": "Feedback e pesquisa",
+      "education": "Educação"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "Escolhe uma opção de uma lista fixa, com probabilidades e confiança",
+      "scoreDescription": "Posiciona o estado numa rubrica ordenada, com probabilidades e confiança",
+      "noulDescription": "Retorna a probabilidade de uma afirmação de sim/não ser verdadeira"
+    },
+    "illustrative": "Ilustrativo",
+    "illustrativeHint": "Escrito para ensino. Não é uma saída registrada de um modelo.",
+    "sourced": "Com fonte",
+    "backToCatalog": "Todos os classificadores",
+    "copyDefinition": "Copiar definição",
+    "copyQuestion": "Copiar pergunta",
+    "copyOutcomes": "Copiar resultados",
+    "copyLink": "Copiar link",
+    "copyRequest": "Copiar requisição",
+    "caveats": "Limites a ter em conta",
+    "problem": "Problema",
+    "goal": "Objetivo",
+    "inputState": "Entrada / estado",
+    "decisionQuestion": "Pergunta de decisão",
+    "questionKey": "Chave da pergunta",
+    "optionsHeading": {
+      "choice": "Opções",
+      "score": "Níveis da rubrica",
+      "noul": "O que conta como sim e não"
+    },
+    "outcomes": "Resultados permitidos",
+    "outcomesDescription": "Decididos no seu código a partir da resposta e da confiança. Os limites são seus para definir e testar.",
+    "scenarios": "Cenários de exemplo",
+    "scenariosNote": "Demonstrações predefinidas. Nenhum modelo é chamado; o resultado mostrado é um julgamento ilustrativo.",
+    "exampleState": "Estado de exemplo",
+    "adaptedFrom": "Adaptado de {source}",
+    "illustrativeOutcome": "Resultado",
+    "why": "Por quê",
+    "betterTogether": "Melhor em conjunto com",
+    "betterTogetherDescription": "Classificadores complementares e o que cada um acrescenta aqui.",
+    "combinedIn": "Combinados em",
+    "usedInChains": "Usado em cadeias",
+    "stepOf": "Etapa {number} de {total}",
+    "notInChains": "Ainda não faz parte de nenhuma cadeia.",
+    "sources": "Fontes",
+    "sourcesDescription": "Documentação primária em que este classificador se baseia. Os cenários desta página são ilustrativos, não vêm de uso em produção.",
+    "chainSourcesDescription": "Documentação primária em que esta cadeia se baseia.",
+    "referenceKinds": {
+      "documentation": "Documentação",
+      "pattern": "Padrão",
+      "cookbook": "Receita",
+      "modelCard": "Ficha do modelo",
+      "repository": "Repositório"
+    },
+    "guidance": "Como usar bem",
+    "requestDefinition": "Definição da requisição",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (auto-hospedado)",
+    "requestSnippetNote": "Formato da requisição segundo a referência da API System One; um servidor Kev aceita o mesmo corpo. Substitua o estado de exemplo pelos seus dados. As requisições exigem a sua própria chave de API ou servidor.",
+    "decisionChain": "Cadeia de decisão",
+    "howItRuns": "Como funciona",
+    "scenarioPaths": "Percursos de exemplo",
+    "scenarioPathsNote": "Escolha um percurso predefinido para destacá-lo na cadeia. Nenhum modelo é chamado; os resultados são ilustrativos.",
+    "allBranches": "Todas as ramificações",
+    "stepLabel": "Etapa {number}",
+    "endsAt": "Termina em",
+    "steps": "Etapas",
+    "entry": "Início",
+    "asks": "Pergunta:",
+    "receives": "Recebe",
+    "fromInput": "Entrada",
+    "fromStep": "Da etapa {number}",
+    "branches": "Ramificações",
+    "endpoints": "Destinos",
+    "terminalKinds": {
+      "automated": "Automático",
+      "human": "Revisão humana",
+      "stop": "Parar",
+      "handoff": "Encaminhamento"
+    },
+    "continuesIn": "Continua em {chain}",
+    "aboutChain": "Sobre esta cadeia",
+    "goalAndInput": "Objetivo e entrada",
+    "endpointDetails": "O que significa cada destino",
+    "pathDetails": "Notas das etapas e entrada",
+    "stepDetails": "Pergunta, entradas e notas",
+    "form": {
+      "defaultReviewLabel": "Precisa de revisão",
+      "defaultReviewWhen": "A confiança é baixa ou a resposta não é clara.",
+      "defaultOptionWhen": "A resposta é \"{option}\".",
+      "updated": "Classificador atualizado",
+      "created": "Classificador criado",
+      "remove": "Remover",
+      "editTitle": "Editar classificador",
+      "createTitle": "Criar um classificador",
+      "steps": "Etapas",
+      "step": {
+        "basics": "Básico",
+        "input": "Entrada",
+        "question": "Pergunta",
+        "outcomes": "Resultados",
+        "scenarios": "Cenários",
+        "review": "Revisão"
+      },
+      "stepHint": {
+        "basics": "Dê um nome à decisão e diga qual problema ela resolve.",
+        "input": "Descreva o estado que sua aplicação envia em cada requisição.",
+        "question": "Faça uma pergunta sobre o estado e liste as respostas possíveis.",
+        "outcomes": "Associe as respostas aos resultados que seu código aplica. Inclua um para respostas incertas.",
+        "scenarios": "Adicione exemplos ilustrativos. Os resultados são escritos por você, não saídas do modelo.",
+        "review": "Confira o classificador antes de salvar. O servidor faz as mesmas verificações."
+      },
+      "name": "Nome",
+      "namePlaceholder": "ex.: Elegibilidade para reembolso",
+      "summary": "Resumo",
+      "summaryPlaceholder": "Uma ou duas frases sobre o que o classificador decide",
+      "category": "Categoria",
+      "problemPlaceholder": "O que dá errado sem esta decisão?",
+      "goalPlaceholder": "O que a decisão deve alcançar?",
+      "inputSummary": "Resumo da entrada",
+      "inputSummaryPlaceholder": "ex.: Um chamado de suporte com o histórico de pedidos",
+      "inputFields": "Campos de entrada",
+      "inputFieldsHint": "Nomes snake_case dos valores do estado",
+      "fieldName": "Nome do campo",
+      "fieldDescription": "O que o campo contém",
+      "addInputField": "Adicionar campo",
+      "questionType": "Tipo de pergunta",
+      "questionTypeHint": {
+        "choice": "Escolhe uma opção de uma lista",
+        "score": "Coloca o estado numa escala ordenada",
+        "noul": "Probabilidade de uma afirmação sim/não ser verdadeira"
+      },
+      "question": "Pergunta",
+      "questionPlaceholder": "ex.: Qual equipe deve tratar este chamado?",
+      "optionsHint": {
+        "choice": "As chaves das opções devem ser snake_case. Cada opção precisa de um resultado com o mesmo id.",
+        "score": "Os níveis são numerados a partir de 0, o mais baixo primeiro.",
+        "noul": "Descreva o que conta como sim e como não."
+      },
+      "optionKey": "Chave da opção",
+      "optionDescription": "O que esta opção significa",
+      "addOption": "Adicionar opção",
+      "addOutcomesForOptions": "Adicionar um resultado por opção",
+      "outcomesHint": "Ids são snake_case. Tons: prosseguir, cautela, revisão ou parar.",
+      "outcomeId": "Id do resultado",
+      "outcomeLabel": "Rótulo",
+      "outcomeTone": "Tom",
+      "tones": {
+        "proceed": "Prosseguir",
+        "caution": "Cautela",
+        "review": "Revisão",
+        "stop": "Parar"
+      },
+      "addOutcome": "Adicionar resultado",
+      "onePerLine": "Um por linha",
+      "guidanceHint": "Dicas práticas para usar a resposta",
+      "caveatsHint": "Limites que o leitor não pode ignorar",
+      "scenarioTitle": "Título do cenário",
+      "scenarioOutcome": "Resultado",
+      "scenarioStatePlaceholder": "Texto ou um objeto JSON como {\"message\": \"...\"}",
+      "scenarioState": "Estado",
+      "scenarioRationale": "Por que este resultado",
+      "addScenario": "Adicionar cenário",
+      "tags": "Palavras-chave",
+      "tagsPlaceholder": "Separadas por vírgula, ex.: reembolsos, pagamentos",
+      "fixBeforeSaving": "Corrija estes problemas antes de salvar:",
+      "readyToSave": "Tudo certo. Esta é a definição que as pessoas vão copiar:",
+      "back": "Voltar",
+      "next": "Próximo",
+      "save": "Salvar alterações",
+      "create": "Criar classificador"
+    },
+    "create": "Novo classificador",
+    "edit": "Editar",
+    "community": "Comunidade",
+    "private": "Privado",
+    "unlisted": "Não listado",
+    "copyJson": "Copiar JSON",
+    "suggestedDescription": "Mesma categoria: classificadores que você pode combinar com este.",
+    "noSuggestions": "Ainda não há classificadores relacionados.",
+    "emptyCatalog": "Ainda não há classificadores. Crie o primeiro."
   },
   "bots": {
     "description": "Bots de agentes de IA prontos, com instruções, rotinas e habilidades. Instale no OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent ou Grok Bot.",
@@ -1649,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "Versão Interativa Disponível",
       "title": "Quer uma Experiência Mais Detalhada e Interativa?",
-      "description": "Aprofunde-se com nosso guia interativo completo com 30 capítulos, exercícios práticos e exemplos do mundo real para dominar prompts de IA.",
+      "description": "Aprofunde-se com nosso guia interativo completo com 31 capítulos, exercícios práticos e exemplos do mundo real para dominar prompts de IA.",
       "cta": "Ler o Livro Interativo"
     },
     "generalTips": {
@@ -2119,7 +2353,7 @@
     "donate": "Apoie o projeto",
     "subtitle": "Um Guia Interativo para Criar Prompts Claros e Eficazes",
     "metaTitle": "Guia de engenharia de prompts: O Livro Interativo de Prompting",
-    "metaDescription": "Domine a engenharia de prompts IA com este guia interativo gratuito. Aprenda prompts do ChatGPT, raciocínio chain-of-thought, few-shot learning e técnicas avançadas. 30+ capítulos com exemplos reais.",
+    "metaDescription": "Domine a engenharia de prompts IA com este guia interativo gratuito. Aprenda prompts do ChatGPT, raciocínio chain-of-thought, few-shot learning e técnicas avançadas. 31+ capítulos com exemplos reais.",
     "interactiveGuideBy": "Um Guia Interativo de",
     "authorIntro": "Olá, sou <author>Fatih Kadir Akın</author>, o curador do popular repositório <repoLink>Awesome ChatGPT Prompts</repoLink> no GitHub e do <siteName>prompts.chat</siteName>.",
     "bookDescription": "Neste guia completo e interativo, você descobrirá estratégias especializadas para criar prompts de IA convincentes que geram conversações envolventes e eficazes. Desde entender como os modelos de IA funcionam até dominar técnicas avançadas como prompt chaining e sistemas agênticos, este livro fornece as ferramentas que você precisa para levar suas interações com IA ao próximo nível.",
@@ -2141,7 +2375,7 @@
       "part4": "Parte 4: Melhores Práticas",
       "part5": "Parte 5: Casos de Uso",
       "part6": "Parte 6: Conclusão",
-      "chapters": "30 Capítulos Interativos"
+      "chapters": "31 Capítulos Interativos"
     },
     "startReading": "Começar a Ler",
     "skipToChapter1": "Ir para o Capítulo 1",
@@ -2213,7 +2447,8 @@
       "24-future-of-prompting": "O Futuro do Prompting",
       "27-tools-mcp-connectors": "Ferramentas, MCP e conectores",
       "26-the-harnesses": "Os harnesses",
-      "28-persistent-bots": "Bots sempre ativos: agentes que continuam trabalhando"
+      "28-persistent-bots": "Bots sempre ativos: agentes que continuam trabalhando",
+      "28a-software-development-with-ai": "Desenvolvimento de software com IA"
     },
     "chapterDescriptions": {
       "00a-preface": "Uma nota pessoal do autor",
@@ -2248,7 +2483,8 @@
       "24-future-of-prompting": "Tendências emergentes e perspectivas futuras",
       "27-tools-mcp-connectors": "Como ferramentas, MCP e conectores dão à IA acesso a dados e ações",
       "26-the-harnesses": "Como os harnesses conectam modelos, prompts, habilidades e ferramentas",
-      "28-persistent-bots": "Como bots persistentes usam memória, rotinas e aprovações para continuar trabalhando"
+      "28-persistent-bots": "Como bots persistentes usam memória, rotinas e aprovações para continuar trabalhando",
+      "28a-software-development-with-ai": "Do autocompletar com Tab aos agentes autônomos: vibe coding, engenharia agêntica, esforço e revisão"
     },
     "interactive": {
       "tryIt": "Experimente Você Mesmo",
@@ -2705,6 +2941,14 @@
       "description": "Fluxos de IA em várias etapas e cadeias de prompts em que cada etapa alimenta a seguinte. Reutilize sequências testadas para ChatGPT, Claude, imagem e vídeo.",
       "heading": "Fluxos de Trabalho de Prompts"
     },
+    "classifiers": {
+      "title": "Classificadores e cadeias de decisão para modelos de decisão de IA",
+      "description": "Um catálogo de classificadores de decisão reutilizáveis para modelos como o Jev da TypeSafe e o modelo aberto Kev: roteamento de suporte, reembolsos, moderação, roteamento de ferramentas de agentes, fundamentação e sinais de injeção de prompt, além de cadeias que os combinam.",
+      "heading": "Classificadores",
+      "notFound": "Classificador não encontrado",
+      "detailTitle": "Classificador {name}",
+      "chainTitle": "Cadeia de decisão {name}"
+    },
     "bots": {
       "title": "Bots de agentes de IA prontos para OpenClaw, Hermes e Grok",
       "description": "Explore bots de agentes de IA prontos, com instruções, rotinas agendadas e habilidades, e instale-os no OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent ou Grok Bot com um clique.",
@@ -2794,6 +3038,87 @@
         "privateByDefault": "Privado por padrão",
         "sameLink": "Mesmo link nas atualizações",
         "versionHistory": "Histórico de versões"
+      }
+    },
+    "soundboost": {
+      "label": "Gerador de videoclipes com IA",
+      "description": "Envie sua música e receba um videoclipe feito para ela.",
+      "cta": "Experimente um storyboard grátis",
+      "features": {
+        "beat": "Cortes no ritmo",
+        "lipSync": "Sincronia labial",
+        "fullLength": "Duração completa"
+      }
+    },
+    "ironbee": {
+      "cta": "Experimente o IronBee",
+      "verification": {
+        "label": "Testado em um pull request do prompts.chat",
+        "description": "O IronBee testa cada pull request em um navegador real e revisa o código, para pegar bugs antes do merge.",
+        "videoLabel": "IronBee encontrando um bug em um pull request do prompts.chat",
+        "features": {
+          "realBrowser": "Navegador real",
+          "codeReview": "Revisão de código",
+          "everyPullRequest": "Cada pull request"
+        }
+      },
+      "codeReview": {
+        "label": "Revisou um pull request do prompts.chat",
+        "description": "O IronBee revisa cada pull request linha por linha, diz quando um bug apareceria e sugere a correção.",
+        "videoLabel": "IronBee revisando um pull request do prompts.chat no GitHub",
+        "features": {
+          "lineByLine": "Linha por linha",
+          "whenItBreaks": "Quando quebra",
+          "suggestedFix": "Correção sugerida"
+        }
+      },
+      "overview": {
+        "label": "O que o IronBee faz pelo seu código",
+        "description": "O IronBee revisa e testa seus pull requests, mantém uma wiki do seu código e procura falhas de segurança.",
+        "videoLabel": "Os quatro produtos do IronBee",
+        "products": {
+          "codeReview": "Revisão de código",
+          "verification": "Verificação",
+          "codeWiki": "Wiki do código",
+          "codeSecurity": "Segurança do código"
+        },
+        "slides": {
+          "severity": {
+            "high": "Alta",
+            "correctness": "correção",
+            "security": "segurança"
+          },
+          "review": {
+            "title": "Pule o efeito da categoria lembrada quando o modo é “edit”, para que a edição mantenha a categoria do próprio prompt."
+          },
+          "verification": {
+            "preview": "Prévia do pull request #{number}",
+            "category": "Categoria",
+            "coding": "Programação",
+            "steps": {
+              "create": "Criar um prompt em Programação",
+              "move": "Movê-lo para Escrita",
+              "stillOnCoding": "O formulário segue em Programação"
+            }
+          },
+          "wiki": {
+            "pages": "páginas sobre o prompts.chat,",
+            "writtenFrom": "escritas a partir de <mono>{commit}</mono>",
+            "architecture": "Arquitetura",
+            "areas": "{count} áreas do código",
+            "files": "{count} arquivos",
+            "areaNames": {
+              "pagesAndRoutes": "Páginas e rotas de API",
+              "promptComponents": "Componentes de prompts e UI",
+              "bots": "Bots"
+            }
+          },
+          "security": {
+            "collaborator": "Colaborador",
+            "workflow": "Workflow",
+            "headCode": "Código do head do PR"
+          }
+        }
       }
     }
   }
